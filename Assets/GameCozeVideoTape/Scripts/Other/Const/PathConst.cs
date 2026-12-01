@@ -9,6 +9,7 @@ public static class PathConst
     public const string DataTutorialEventPath = "Assets/Resources/Data/DataTutorialEvent.asset";
     public const string DataTagTypeDevicePath = "Assets/Resources/Data/DataTagTypeDevice.asset";
     public const string DataFullScreenTutorialKeyPath = "Assets/Resources/Data/DataFullScreenTutorialKey.asset";
+    public const string DataTutorialPanelKeyPath = "Assets/Resources/Data/DataTutorialPanelKey.asset";
     public const string DataAnalyticsEventPath = "Assets/Resources/Data/DataAnalyticsEvent.asset";
     public const string DataMusicLanguagePath = "Assets/Resources/Data/DataMusicLanguage.asset";
     public const string DataDialogLanguagePath = "Assets/Resources/Data/DataDialogLanguage.asset";
@@ -28,6 +29,7 @@ public static class PathConst
     
 
     public const string DataMusicCassetsAsset = "Data/DataMusicCassets";
+    public const string DataTutorialPanelKeyAsset = "Data/DataTutorialPanelKey";
     public const string DataMusicLanguageAsset = "Data/DataMusicLanguage";
     public const string DataDialogueAsset = "Data/DataDialogue";
     public const string DataDialogLanguageAsset = "Data/DataDialogLanguage";

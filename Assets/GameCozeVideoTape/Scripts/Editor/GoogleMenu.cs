@@ -8,8 +8,12 @@ public class GoogleMenu
     #region System
     private const string CassetteDataSheet_id = "1E8nV_8KQ_zj8EQ3zbHRbxc3EquugKUKNG12jmPgthus";
     private const string CassetteLanguageSheet_id = "1v4cQrW74jHJX6wswTOJB2ghPB05at2QY9R5-65hnTJk";
-    private const string Credentials_path = "W:/_WorkSpace/Overdue/KeyGoogle/overdue-503208-623ff1e581e7.json";
-    //private const string Credentials_path = "H:/_WorkProject/Overdue/KeyGoogleSheets/overdue-503208-d39af501a561.json";
+
+    private const string CassetteBackDataSheet_id = "1k8cSj2sXWLB4yUOlzzVzKlcd6OrpJg_HJqd2g376_dU";
+
+
+    //private const string Credentials_path = "W:/_WorkSpace/Overdue/KeyGoogle/overdue-503208-623ff1e581e7.json";
+    private const string Credentials_path = "H:/_WorkProject/Overdue/KeyGoogleSheets/overdue-503208-d39af501a561.json";
     #endregion
 
     #region Sheets Name
@@ -17,7 +21,6 @@ public class GoogleMenu
     private const string Language_sheets_name = "CassetteLanguage";
     private const string MusicLanguage_sheets_name = "MusicCassetteLanguage";
     private const string DialogueLanguage_sheets_name = "DialogueLanguage";
-    private const string OperaLanguage_sheets_name = "OperaLanguage";
     private const string PresentLanguage_sheets_name = "PresentLanguage";
     private const string GenreLanguage_sheets_name = "GenreLanguage";
     private const string Genre_sheets_name = "Genre";
@@ -45,21 +48,20 @@ public class GoogleMenu
     [MenuItem("Google/LoadGoogleSheets")]
     private static async void LoadItemsSettings()
     {
-        GoogleImporter sheetsImporter = new GoogleImporter(Credentials_path, CassetteDataSheet_id);
         MainGoogleSettings gameSettings = new MainGoogleSettings();
 
+        GoogleImporter sheetsImporter = new GoogleImporter(Credentials_path, CassetteBackDataSheet_id);
+        await TutorialEvent(gameSettings, sheetsImporter);
+        await AnalyticsEvent(gameSettings, sheetsImporter);
+        await FullScreenTutorialKey(gameSettings, sheetsImporter);
+        await TagTypeDevice(gameSettings, sheetsImporter);
+
+         sheetsImporter = new GoogleImporter(Credentials_path, CassetteDataSheet_id);
         await Genre(gameSettings, sheetsImporter);
         await Item(gameSettings, sheetsImporter);
         await Dialogs(gameSettings, sheetsImporter);
         await Events(gameSettings, sheetsImporter);
-
         await MusicCassette(gameSettings, sheetsImporter);
-
-        await TutorialEvent(gameSettings, sheetsImporter);
-
-        await TagTypeDevice(gameSettings, sheetsImporter);
-        await FullScreenTutorialKey(gameSettings, sheetsImporter);
-        await AnalyticsEvent(gameSettings, sheetsImporter);
 
         sheetsImporter = new GoogleImporter(Credentials_path, CassetteLanguageSheet_id);
         await ItemLanguage(gameSettings, sheetsImporter);
@@ -70,6 +72,8 @@ public class GoogleMenu
         await TutorialEventLanguage(gameSettings, sheetsImporter);
         await GamePadKeyboardLanguage(gameSettings, sheetsImporter);
 
+
+       
         SaveSettings(gameSettings);
     }
 
@@ -85,7 +89,7 @@ public class GoogleMenu
     private static void SaveSettings(MainGoogleSettings mainGoogleSettings)
     {
         #region Game
-       
+
         SaveAssetsType(ScriptableObject.CreateInstance<DataCassets>(), mainGoogleSettings, PathConst.DataCassetsPath);
         SaveAssetsType(ScriptableObject.CreateInstance<DataGenre>(), mainGoogleSettings, PathConst.DataGenrePath);
         SaveAssetsType(ScriptableObject.CreateInstance<DataDialogue>(), mainGoogleSettings, PathConst.DataDialoguePath);
@@ -187,6 +191,7 @@ public class GoogleMenu
         FullScreenTutorialKeyParser tutorialEventParser = new FullScreenTutorialKeyParser(gameSettings);
         await sheetsImporter.DownloandAndParseSheet(FullScreenTutorialPanel_sheets_name, tutorialEventParser);
     }
+
 
     private static async UniTask AnalyticsEvent(MainGoogleSettings gameSettings, GoogleImporter sheetsImporter)
     {
