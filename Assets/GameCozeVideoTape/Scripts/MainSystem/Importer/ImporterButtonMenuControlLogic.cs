@@ -35,7 +35,7 @@ public class ImporterButtonMenuControlLogic : IInitializable, IDisposable
     private void NewGame()
     {
         _controlLogic.StartGame();
-        PlayerPrefs.DeleteAll();
+        //PlayerPrefs.DeleteAll();
     }
 
     private void Exit()

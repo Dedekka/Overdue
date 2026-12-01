@@ -9,11 +9,11 @@ public class Restart : MonoBehaviour
     private CutSceneController _cutSceneController;
     private Saver _saver;
     private ControlPhoneAnswer _phone;
-    private PresentEventManager _realizerPresent;
+    private RealizerPresent _realizerPresent;
     private ControlGameAnalytics _controlGameAnalytics;
 
     [Inject]
-    private void Construct(Saver saver, PresentEventManager realizerPresent, ControlPhoneAnswer phone, ControlGameAnalytics controlGameAnalytics, CutSceneController cutSceneController)
+    private void Construct(Saver saver, RealizerPresent realizerPresent, ControlPhoneAnswer phone, ControlGameAnalytics controlGameAnalytics, CutSceneController cutSceneController)
     {
         _cutSceneController = cutSceneController;
         _saver = saver;
@@ -27,6 +27,8 @@ public class Restart : MonoBehaviour
         _saver.Initialize();
         _controlGameAnalytics.SendCompliteEvent(2);
     }
+
+#if UNITY_EDITOR
 
     private void Update()
     {
@@ -58,16 +60,14 @@ public class Restart : MonoBehaviour
         //    _realizerPresent.ActiveEvent();
         //}
 
-        //if (Keyboard.current.digit1Key.wasPressedThisFrame)
-        //{
-
-        //    _realizerPresent.SetCallData(new PresentEvent()
-        //    {
-        //        IDCassette = 0,
-        //        IDPresent = 1
-        //    });
-        //    _realizerPresent.ActiveEvent();
-        //}
+        if (Keyboard.current.digit1Key.wasPressedThisFrame)
+        {
+            _realizerPresent.SetCallData(new PresentEvent()
+            {
+                IDCassette = 0,
+                IDPresent = 1
+            });
+        }
 
         //if (Keyboard.current.digit2Key.wasPressedThisFrame)
         //{
@@ -96,7 +96,7 @@ public class Restart : MonoBehaviour
         //    });
         //}
     }
-
+#endif
     public void Exit()
     {
         Application.Quit();

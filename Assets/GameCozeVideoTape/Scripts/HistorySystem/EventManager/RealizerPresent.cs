@@ -26,11 +26,11 @@ public class RealizerPresent
 
     private void ActiveEvent()
     {
-        if (!_packageSystem.CheckFreeSlot())
-        {
-            Debug.LogError($"Not Found Free Slot");
-            return;
-        }
+        //if (!_packageSystem.CheckFreeSlot())
+        //{
+        //    Debug.LogError($"Not Found Free Slot");
+        //    return;
+        //}
 
         _currentPresent = _presentSpawner.CreatePresent(_callData.IDPresent);
         _packageSystem.SetPackage(_currentPresent);
