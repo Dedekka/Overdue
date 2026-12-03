@@ -63,7 +63,7 @@ public struct SaveSubGange
 [Serializable]
 public struct SaveSlot
 {
-    public int IdSubGange;
+    //public int IdSubGange;
+    public int IdSlot;
     public int IdCassette;
-    public bool IsFree;
 }

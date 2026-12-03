@@ -81,6 +81,7 @@ public class ManagerCassette : IInitializable, IDisposable
 
     private void UpdateItems()
     {
+        UnSubOnPickUp(_listCassette);
         _cassetteHolder.SetUpdate(_listCassette);
         _cassetteHolder.SetHandUpdate(_cassetsDictionary);
     }
@@ -88,6 +89,14 @@ public class ManagerCassette : IInitializable, IDisposable
     private void Save()
     {
         _cassetteHolder.AddCassette(_listCassette, _inventorySlot.GetActiveCassets());
+    }
+
+    private void UnSubOnPickUp(List<CassetteObject> cassetteObject)
+    {
+        for (int i = 0; i < _listCassette.Count; i++)
+        {
+            _listCassette[i].OnPickUp = null;
+        }
     }
 
     private void SetDictionary()

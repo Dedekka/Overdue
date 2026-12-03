@@ -91,7 +91,7 @@ public class ControlSubGenreAchievement
                 break;
             case Genre.Хит:
                 break;
-            case Genre.Опера:
+            case Genre.End:
                 break;
             default:
                 break;

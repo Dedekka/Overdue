@@ -6,8 +6,6 @@ public class PackageSystem : MonoBehaviour
     [SerializeField] private Transform _returnedPresentPosition;
     [SerializeField] private List<PackageSlot> _packageSlot;
 
-    // У тебя есть список слотов 
-
     public void SetPackage(Present currentPresent)
     {
         if (CheckFreeSlot(out PackageSlot packageSlot))
@@ -23,18 +21,6 @@ public class PackageSystem : MonoBehaviour
             currentPresent.transform.rotation = _returnedPresentPosition.rotation;
             currentPresent.Drop();
         }
-
-        //for (int i = 0; i < _packageSlot.Count; i++)
-        //{
-        //    PackageSlot slot = _packageSlot[i];
-        //    // Проверяем занят ли этот слот подарком
-        //    Debug.Log($"PackageSystem, ID:{i}, Free:{slot.CheckSlot()}");
-        //    if (slot.CheckSlot())
-        //    {
-        //        SetSlot(slot, currentPresent);
-        //        break;
-        //    }
-        //}
     }
 
     public bool CheckFreeSlot(out PackageSlot packageSlot)
@@ -59,10 +45,5 @@ public class PackageSystem : MonoBehaviour
     private void SetSlot(PackageSlot slot, Present currentPresent)
     {
         slot.SetSlot(currentPresent);
-        // Устанавливаем наш подарок
-        // 
     }
-
-
-
 }

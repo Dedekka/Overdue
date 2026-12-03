@@ -71,7 +71,7 @@ namespace SaveLoadSystem
                     return null;
                 }
 
-                Debug.Log($"Save to {SaveFilePath}");
+                Debug.Log($"Get Load to {SaveFilePath}");
                 return JsonConvert.DeserializeObject<SaveFile>(serializedFile).Data.ToArray();
             }
             catch (Exception e)

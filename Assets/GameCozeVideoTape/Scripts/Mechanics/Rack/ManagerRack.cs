@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using UnityEngine;
 using Zenject;
 
 public class ManagerRack : IInitializable, IDisposable
@@ -52,11 +51,11 @@ public class ManagerRack : IInitializable, IDisposable
         CheckMaxRack();
     }
 
-    private void UpdateRack()
-    {
-        //_cassetteHolder.SetUpdate(_listCassette);
-        //_cassetteHolder.SetHandUpdate(_cassetsDictionary);
-    }
+    //private void UpdateRack()
+    //{
+    //    //_cassetteHolder.SetUpdate(_listCassette);
+    //    //_cassetteHolder.SetHandUpdate(_cassetsDictionary);
+    //}
 
     //private void Test()
     //{
@@ -82,9 +81,13 @@ public class ManagerRack : IInitializable, IDisposable
     //    }
     //}
 
+
+
     private void UpdateItems()
     {
+        ClearCountSuccessInstall();
         _rackHolder.SetUpdate(_managerCassette.CassetsDictionary, _racksDictionary);
+        UpdateCountSuccessInstall();
     }
 
     private void Save()
@@ -118,6 +121,7 @@ public class ManagerRack : IInitializable, IDisposable
             }
             else
             {
+                //Debug.Log($"SetDictionary:{_racks[i].Genre}");
                 _racksDictionary.Add((int)_racks[i].Genre, new RackGenre
                 {
                     NameGenre = _racks[i].Genre.ToString(),
@@ -126,6 +130,23 @@ public class ManagerRack : IInitializable, IDisposable
                 });
 
             }
+        }
+    }
+
+    private void UpdateCountSuccessInstall()
+    {
+        for (int i = 0; i < Racks.Count; i++)
+        {
+            Racks[i].UpdateCountSuccessInstall();
+        }
+        _counterSlotCassette.OnChanheCountSuccessInstall();
+    }
+
+    private void ClearCountSuccessInstall()
+    {
+        for (int count = 0; count < Racks.Count; count++)
+        {
+            Racks[count].ClearCountSuccessInstall();
         }
     }
 }

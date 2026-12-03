@@ -28,7 +28,7 @@ public class Restart : MonoBehaviour
         _controlGameAnalytics.SendCompliteEvent(2);
     }
 
-#if UNITY_EDITOR
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
 
     private void Update()
     {
@@ -41,14 +41,14 @@ public class Restart : MonoBehaviour
         //    //ResetLevel();
         //}
 
-        //if (Keyboard.current.kKey.wasPressedThisFrame)
-        //{
-        //    SaveLevel();
-        //}
-        //if (Keyboard.current.lKey.wasPressedThisFrame)
-        //{
-        //    LoadLevel();
-        //}
+        if (Keyboard.current.kKey.wasPressedThisFrame)
+        {
+            SaveLevel();
+        }
+        if (Keyboard.current.lKey.wasPressedThisFrame)
+        {
+            LoadLevel();
+        }
         //if (Gamepad.current.bButton.wasPressedThisFrame)
         //{
 

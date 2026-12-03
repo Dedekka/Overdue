@@ -74,6 +74,7 @@ namespace SaveLoadSystem
         [field: SerializeField] public bool IsCollider { get; set; }
         [field: SerializeField] public bool IsKinematic { get; set; }
         [field: SerializeField] public bool UseGravity { get; set; }
+        [field: SerializeField] public int StateInstal { get; set; }
         //[field: SerializeField] public Transform Parent { get; set; }
     }
 

@@ -59,7 +59,7 @@ public class HistorySystem : IInitializable, IDisposable
         if (_bazeEvents == null) { return; }
         if (_countHistoryEvent >= _bazeEvents.Count) { return; }
         _currentEvent = _bazeEvents[_countHistoryEvent];
-        Debug.Log($"ChangeCurrentEvent:{_currentEvent.IdEventHistory}");
+        //Debug.Log($"ChangeCurrentEvent:{_currentEvent.IdEventHistory}");
         if (_currentEvent.CountCassette < 0)
         {
             ControlEndToken();
