@@ -10,6 +10,7 @@ public class ConditionShow : Condition
 
     public override void Initialization(GoalController goalController)
     {
+        base.Initialization(goalController);
         _listenerPlayerUi = goalController.GoalContext.ListenerPlayerUi.PlayerUi.InventoryView;
         isComplited = false;
         SetSub();

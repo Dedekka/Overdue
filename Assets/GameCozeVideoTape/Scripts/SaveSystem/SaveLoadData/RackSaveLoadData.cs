@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class RackSaveLoadData : SaveLoadData
 {
-    public RackSaveLoadData(string id, List<RackData> data) : base(id, new object[] { data })
+    public RackSaveLoadData(string id, List<RackData> data, int idTvSlot) : base(id, new object[] { data, idTvSlot })
     {
 
     }

@@ -1,5 +1,8 @@
+using Cysharp.Threading.Tasks;
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
+using UnityEditor;
 using UnityEngine;
 
 
@@ -18,7 +21,7 @@ namespace SaveLoadSystem
         /// </summary>
         /// <param name="saveType">Type of save strategy.</param>
         /// <exception cref="NotImplementedException"></exception>
-        public void SaveGame(SaveType saveType)
+        public async UniTask SaveGame(SaveType saveType)
         {
             var strategy = saveType switch
             {
@@ -27,8 +30,20 @@ namespace SaveLoadSystem
             };
 
             SaveAll(strategy);
+            await UniTask.Yield();
         }
 
+
+        public bool CheckLoadSaveFile(SaveType saveType)
+        {
+            var strategy = saveType switch
+            {
+                SaveType.File => _fileSaveLoadStrategy,
+                _ => throw new NotImplementedException()
+            };
+
+            return strategy.CheckLoadSaveFile();
+        }
         /// <summary>
         /// Load game data.
         /// </summary>

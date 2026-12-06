@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using UnityEngine;
 using Zenject;
 
 public class ManagerRack : IInitializable, IDisposable
@@ -13,10 +14,11 @@ public class ManagerRack : IInitializable, IDisposable
     private CounterRackSlot _counterRackSlot;
     private CounterSlotCassette _counterSlotCassette;
     private ControlRackLanguage _controlRackLanguage;
+    private TV _tV;
 
     private int _maxRack;
 
-    public ManagerRack(int maxRack, RackHolder rackHolder, ManagerCassette managerCassette, AudioRack audioRack, CounterRackSlot counterRackSlot, CounterSlotCassette counterSlotCassette, ControlRackLanguage controlRackLanguage)
+    public ManagerRack(int maxRack, RackHolder rackHolder, ManagerCassette managerCassette, AudioRack audioRack, CounterRackSlot counterRackSlot, CounterSlotCassette counterSlotCassette, ControlRackLanguage controlRackLanguage, TV tV)
     {
         _racks = new List<Rack>();
         _managerCassette = managerCassette;
@@ -26,6 +28,7 @@ public class ManagerRack : IInitializable, IDisposable
         _counterRackSlot = counterRackSlot;
         _counterSlotCassette = counterSlotCassette;
         _controlRackLanguage = controlRackLanguage;
+        _tV = tV;
     }
 
     public void Dispose()
@@ -48,6 +51,7 @@ public class ManagerRack : IInitializable, IDisposable
     public void AddRack(Rack rack)
     {
         _racks.Add(rack);
+        //Debug.Log($"Rack:{_racks.Count}");
         CheckMaxRack();
     }
 
@@ -86,13 +90,13 @@ public class ManagerRack : IInitializable, IDisposable
     private void UpdateItems()
     {
         ClearCountSuccessInstall();
-        _rackHolder.SetUpdate(_managerCassette.CassetsDictionary, _racksDictionary);
+        _rackHolder.SetUpdate(_managerCassette.CassetsDictionary, _racksDictionary,_tV);
         UpdateCountSuccessInstall();
     }
 
     private void Save()
     {
-        _rackHolder.AddRack(_racksDictionary);
+        _rackHolder.AddRack(_racksDictionary, _tV.GetIdCassette());
     }
 
     private void CheckMaxRack()
@@ -102,7 +106,7 @@ public class ManagerRack : IInitializable, IDisposable
         {
             //Debug.Log($"END: _racks.Count = {_racks.Count} ,_maxRack = {_maxRack} ");
             SetDictionary();
-            _rackHolder.AddRack(_racksDictionary);
+            _rackHolder.AddRack(_racksDictionary, _tV.GetIdCassette());
             _audioRack.SubAudio(_racks);
             _counterSlotCassette.Initialize(this);
             _counterRackSlot.SubCounter(_racks);

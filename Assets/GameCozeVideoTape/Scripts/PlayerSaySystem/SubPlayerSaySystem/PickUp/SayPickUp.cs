@@ -12,6 +12,9 @@ public class SayPickUp : SayEvent
 
     protected override void Complited()
     {
+        if (_playerSaySystem.UseSayEvent(Id))
+        {
         _playerSaySystem.ActiveDialogue(_idDialogue).Forget();
+        }
     }
 }

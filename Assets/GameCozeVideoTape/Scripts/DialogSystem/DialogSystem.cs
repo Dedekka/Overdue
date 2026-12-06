@@ -72,7 +72,7 @@ public class DialogSystem : IDisposable
     private async UniTask ProgressShow(IRealizerDialogueble realizerDialogueble, CancellationToken token)
     {
         int countDialogLine = PreDialog(realizerDialogueble);
-        Debug.Log($"ProgressShow, countDialogLine:{countDialogLine}");
+        //Debug.Log($"ProgressShow, countDialogLine:{countDialogLine}");
         try
         {
             for (int j = 0; j < countDialogLine; j++)
@@ -137,7 +137,7 @@ public class DialogSystem : IDisposable
     private void EndDialog(IRealizerDialogueble realizer)
     {
         _isPlaying = false;
-        Debug.Log("EndDialog");
+        //Debug.Log("EndDialog");
         realizer.EndDialog();
         OnStateDialog?.Invoke(false);
     }

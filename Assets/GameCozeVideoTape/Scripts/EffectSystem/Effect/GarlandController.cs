@@ -39,7 +39,7 @@ public class GarlandController : MonoBehaviour
 
     private void Start()
     {
-        _freeSlot = _finderFreeSlot.CountFreeSlot(_rack);
+        FindFreeSlot();
     }
 
     private void OnEnable()
@@ -67,6 +67,7 @@ public class GarlandController : MonoBehaviour
 
     private void LoadGarland()
     {
+        FindFreeSlot();
         _isComplited = _rack.CountSuccessInstall == _freeSlot;
         _isActive = _isComplited;
         float emissiveStrengh = _isComplited ? _effectSettings.EmissiveStrenghRange.y : _effectSettings.EmissiveStrenghRange.x;
@@ -108,5 +109,10 @@ public class GarlandController : MonoBehaviour
             .Play();
 
         await UniTask.WaitUntil(() => _isComplited);
+    }
+
+    private void FindFreeSlot()
+    {
+        _freeSlot = _finderFreeSlot.CountFreeSlot(_rack);
     }
 }

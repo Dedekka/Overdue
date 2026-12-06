@@ -81,7 +81,7 @@ public class GameInstaller : MonoInstaller
         .FromInstance(_fullScreenTutorialUi)
         .AsSingle();
 
-        Container.Bind<ControlFullScreenTutorial>()
+        Container.BindInterfacesAndSelfTo<ControlFullScreenTutorial>()
         .AsSingle();
 
         Container.Bind<ListenerFailInstallCassete>()
@@ -97,6 +97,10 @@ public class GameInstaller : MonoInstaller
         Container.Bind<AudioRecorder>()
        .FromInstance(_audioRecorder)
        .AsSingle();
+
+        Container.BindInterfacesAndSelfTo<ControlAudioItemDrop>()
+       .AsSingle()
+       .NonLazy();
     }
 
     private void BindTv()
@@ -293,6 +297,27 @@ public class GameInstaller : MonoInstaller
         Container.Bind<CassetteHolder>()
            .AsSingle();
 
+        Container.Bind<RackHolder>()
+       .AsSingle();
+
+        Container.Bind<HistoryHolder>()
+       .AsSingle();
+
+        Container.Bind<GoalControllerHolder>()
+       .AsSingle();
+
+        Container.Bind<AudioItemHolder>()
+       .AsSingle();
+
+        Container.Bind<PresentHolder>()
+       .AsSingle();
+
+        Container.Bind<FullScreenTutorialHolder>()
+       .AsSingle();
+
+        Container.Bind<PlayerSayHolder>()
+       .AsSingle();
+
         Container.BindInterfacesAndSelfTo<Saver>()
            .AsSingle();
     }
@@ -338,8 +363,7 @@ public class GameInstaller : MonoInstaller
           .AsSingle()
           .WithArguments(_maxRack);
 
-        Container.Bind<RackHolder>()
-          .AsSingle();
+
 
         Container.Bind<ControlRackLanguage>()
           .AsSingle();

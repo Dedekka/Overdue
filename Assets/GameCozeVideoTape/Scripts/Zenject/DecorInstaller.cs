@@ -17,6 +17,9 @@ public class DecorInstaller : MonoInstaller
         Container.Bind<DecorPresentSystem>()
          .FromInstance(_decorPresentSystem)
          .AsSingle();
+
+        Container.BindInterfacesAndSelfTo<ControlDecorPresent>()
+         .AsSingle();
     }
 
     private void BindImporter()

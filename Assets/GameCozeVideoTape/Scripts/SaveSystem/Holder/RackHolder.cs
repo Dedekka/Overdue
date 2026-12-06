@@ -7,23 +7,24 @@ public class RackHolder
 {
     [field: SerializeField] public SaveRack SaveRack { get; private set; }
     public List<RackData> LoadedRack;
+    public int IdTvSlot;
     public event Action OnUpdateItems;
     public event Action OnSave;
 
-    public void AddRack(Dictionary<int, RackGenre> racksDictionary)
+    public void AddRack(Dictionary<int, RackGenre> racksDictionary,int id)
     {
         GetCassetteItems(racksDictionary, out List<RackData> items);
         if (SaveRack == null)
         {
-            SaveRack = new SaveRack(items.ToArray());
+            SaveRack = new SaveRack(id, items.ToArray());
         }
         else
         {
-            SaveRack.SetSave(items.ToArray());
+            SaveRack.SetSave(id, items.ToArray());
         }
     }
 
-    public void SetUpdate(Dictionary<int, CassetteObject> _cassetsDictionary, Dictionary<int, RackGenre> racksDictionary)
+    public void SetUpdate(Dictionary<int, CassetteObject> _cassetsDictionary, Dictionary<int, RackGenre> racksDictionary, TV tV)
     {
         RackGenre tempRack;
         SaveSubGange[] SubGangeData;
@@ -35,11 +36,20 @@ public class RackHolder
                 ChangeDataShelf(tempRack.SubGenreShelfs, _cassetsDictionary, SubGangeData);
             }
         }
+
+        if (CheckIdCassette(IdTvSlot))
+        {
+            if (_cassetsDictionary.TryGetValue(IdTvSlot, out CassetteObject Cassette))
+            {
+                tV.OnLoadTv(Cassette);
+            }
+        }
     }
 
     public void UpdateItems()
     {
         LoadedRack = SaveRack.Items;
+        IdTvSlot = SaveRack.IdTvSlot;
         OnUpdateItems?.Invoke();
     }
 
@@ -52,53 +62,17 @@ public class RackHolder
     {
         rackData = new List<RackData>();
         RackGenre tempRack;
-        //Debug.Log($"GetCassetteItems {racksDictionary.Count}");
-
         for (int i = 1; i < (int)Genre.End; i++)
         {
             if (racksDictionary.TryGetValue(i, out tempRack))
             {
-                //Debug.Log($"GetCassetteItems, racksDictionary, IdGange:{tempRack.NameGenre}");
-
-
                 if (CheckShelf(tempRack, out RackData rack))
                 {
-                    //Debug.Log($"GetCassetteItems, RackData, IdGange:{rack.IdGange}, SaveSubGangeCount:{rack.SubGangeData.Length}");
-
                     rackData.Add(rack);
                 }
             }
         }
     }
-
-    //private SaveSubGange[] GetSubGange(List<DataShelf> SubGenreShelfs)
-    //{
-    //    SaveSubGange[] saveSubs = new SaveSubGange[SubGenreShelfs.Count];
-    //    for (int i = 0; i < SubGenreShelfs.Count; i++)
-    //    {
-    //        saveSubs[i] = new SaveSubGange()
-    //        {
-    //            IdSubGange = SubGenreShelfs[i].SubGenreindex,
-    //            Slots = GetSaveSlot(SubGenreShelfs[i].SubGenreindex, SubGenreShelfs[i].SubGenreShelfs.ShelfSlot)
-    //        };
-    //    }
-    //    return saveSubs;
-    //}
-
-    //private SaveSlot[] GetSaveSlot(int idSubGange, BazeSlot[] ShelfSlot)
-    //{
-    //    SaveSlot[] saveSlot = new SaveSlot[ShelfSlot.Length];
-    //    for (int i = 0; i < ShelfSlot.Length; i++)
-    //    {
-    //        saveSlot[i] = new SaveSlot()
-    //        {
-    //            //IdSubGange = idSubGange,
-    //            //IsFree = ShelfSlot[i].TryGetIdCassette(out int idCassette),
-    //            //IdCassette = idCassette
-    //        };
-    //    }
-    //    return saveSlot;
-    //}
 
     private void ChangeDataShelf(List<DataShelf> dataShelf, Dictionary<int, CassetteObject> _cassetsDictionary, SaveSubGange[] SubGangeData)
     {
@@ -203,5 +177,10 @@ public class RackHolder
             saveSubGange.Slots = Slots.ToArray();
         }
         return isInstall;
+    }
+
+    private bool CheckIdCassette(int id)
+    {
+        return id > 0;
     }
 }

@@ -13,6 +13,7 @@ public class ConditionMove : Condition
     
     public override void Initialization(GoalController goalController)
     {
+        base.Initialization(goalController);
         _listenerInputMove = goalController.GoalContext.ListenerInputMove;
         SetSub();
         //Debug.Log($"GoalMove Initialization");

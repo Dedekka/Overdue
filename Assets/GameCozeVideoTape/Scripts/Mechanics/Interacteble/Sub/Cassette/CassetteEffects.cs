@@ -74,6 +74,7 @@ public class CassetteEffects
     {
         var materials = _meshRenderer.materials;
         _meshRenderer.materials = _controlCassetteEffects.ClearEffects(materials);
+        _stateInstal = StateInstal.None;
     }
 
     private void AnimationSuccessInstall(float time)

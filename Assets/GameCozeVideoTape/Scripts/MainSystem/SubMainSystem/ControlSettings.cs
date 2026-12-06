@@ -1,9 +1,7 @@
-using UnityEngine;
-using UnityEngine.Localization.Settings;
-
 public class ControlSettings
 {
     public bool IsComplitedFeedback { get; private set; }
+    public bool IsNewGame { get; private set; }
     public float Sensitivity { get; private set; }
     public Language Language { get; private set; }
     public ControlSettings(SettingsPlayer settingsPlayer)
@@ -30,5 +28,8 @@ public class ControlSettings
         IsComplitedFeedback = isComplited;
     }
 
-
+    public void ChangeLoadGame(bool isNewGame)
+    {
+        IsNewGame = isNewGame;
+    }
 }

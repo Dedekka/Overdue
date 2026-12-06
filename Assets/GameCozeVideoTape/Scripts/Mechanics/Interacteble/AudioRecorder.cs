@@ -28,10 +28,15 @@ public class AudioRecorder : MonoBehaviour
         _recorderController.OnChangeState -= OnChangeStatePlaying;
     }
 
-    private void Start()
+    private void Awake()
     {
         Initialization();
     }
+
+    //private void Start()
+    //{
+    //    Initialization();
+    //}
 
     public void ActiveAudioSlot(int id)
     {

@@ -10,28 +10,31 @@ public class SaveRack : ISaveLoadObject
     public string ComponentSaveId => "SaveRack";
 
     public List<RackData> Items { get; private set; } = new();
+    public int IdTvSlot;
 
-    public SaveRack( params RackData[] rackData)
+    public SaveRack(int idTvSlot, params RackData[] rackData )
     {
         Items.AddRange(rackData);
+        IdTvSlot = idTvSlot;
     }
 
-    public void SetSave(params RackData[] rackData)
+    public void SetSave(int idTvSlot, params RackData[] rackData)
     {
         Items.Clear();
         Items.AddRange(rackData);
+        IdTvSlot = idTvSlot;
     }
 
     public SaveLoadData GetSaveLoadData()
     {
-        return new RackSaveLoadData(ComponentSaveId, Items);
+        return new RackSaveLoadData(ComponentSaveId, Items, IdTvSlot);
     }
 
     public void RestoreValues(SaveLoadData loadData)
     {
         Items.Clear();
 
-        if (loadData?.Data == null || loadData.Data.Length < 1)
+        if (loadData?.Data == null || loadData.Data.Length < 2)
         {
             Debug.LogError($"Can't restore values. Length :{loadData.Data.Length}");
             return;
@@ -43,6 +46,7 @@ public class SaveRack : ISaveLoadObject
 
         var items = ((JArray)loadData.Data[0]).ToObject<List<RackData>>();
         Items.AddRange(items);
+        IdTvSlot = Convert.ToInt32(loadData.Data[1]);
     }
 }
 

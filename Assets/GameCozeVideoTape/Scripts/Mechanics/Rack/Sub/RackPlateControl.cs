@@ -55,7 +55,11 @@ public class RackPlateControl
             int IndexGanre = indexGanre;
             //int IndexGanre = tempDataShelf.SubGenreShelfs.Genreindex;
             int IndexSubGanre = tempDataShelf.SubGenreindex;
-            int materialIndex = _dataGenre.GetSubGenreSettingsForId(IndexGanre, IndexSubGanre).MaterialIndex;
+
+            SubGenreSettings subGenreSettings = _dataGenre.GetSubGenreSettingsForId(IndexGanre, IndexSubGanre);
+            if (subGenreSettings == null) { continue; }
+
+            int materialIndex = subGenreSettings.MaterialIndex;
             _plateRenderer.SetViewGanre(tempsubGanre, _settingsLocalization.MaterialSubGanre, materialIndex);
         }
 

@@ -78,7 +78,12 @@ public class RackLocalization : EditorWindow
             int IndexGanre = indexGanre;
             //int IndexGanre = tempDataShelf.SubGenreShelfs.Genreindex;
             int IndexSubGanre = tempDataShelf.SubGenreindex;
-            int materialIndex = _dataGenre.GetSubGenreSettingsForId(IndexGanre, IndexSubGanre).MaterialIndex;
+            //int materialIndex = _dataGenre.GetSubGenreSettingsForId(IndexGanre, IndexSubGanre).MaterialIndex;
+            SubGenreSettings subGenreSettings = _dataGenre.GetSubGenreSettingsForId(IndexGanre, IndexSubGanre);
+            if (subGenreSettings == null) { continue; }
+
+            int materialIndex = subGenreSettings.MaterialIndex;
+
             SetViewGanre(_settingsLocalization.MaterialSubGanre, tempsubGanre, materialIndex);
         }
 
