@@ -35,7 +35,6 @@ public class GameInstaller : MonoInstaller
     [SerializeField] private int _maxCassette;
 
     [Header("TV")]
-    [SerializeField] private CinemachineCamera _tvCamera;
     [SerializeField] private TV _tv;
     [Header("EventRealizer")]
     [SerializeField] private PackageSystem _packageSystem;
@@ -108,10 +107,6 @@ public class GameInstaller : MonoInstaller
         Container.Bind<TV>()
         .FromInstance(_tv)
         .AsSingle();
-
-        Container.Bind<TVCameraControl>()
-         .AsSingle()
-         .WithArguments(_tvCamera);
 
         Container.Bind<VideoControl>()
          .AsSingle();
@@ -310,6 +305,9 @@ public class GameInstaller : MonoInstaller
        .AsSingle();
 
         Container.Bind<PresentHolder>()
+       .AsSingle();
+
+        Container.Bind<CatHolder>()
        .AsSingle();
 
         Container.Bind<FullScreenTutorialHolder>()

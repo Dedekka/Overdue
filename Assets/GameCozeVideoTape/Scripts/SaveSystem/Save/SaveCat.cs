@@ -32,6 +32,6 @@ public class SaveCat : ISaveLoadObject
             Debug.LogError($"Can't restore values. Length :{loadData.Data.Length}");
             return;
         }
-        LoadedIsActive = ((JArray)loadData.Data[0]).ToObject<bool>();
+        LoadedIsActive = (bool)loadData.Data[0];
     }
 }

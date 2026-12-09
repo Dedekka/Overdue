@@ -71,7 +71,7 @@ public class ControlFullScreenTutorial : IInitializable, IDisposable
             {
                 Debug.Log($"Event:{item}");
             }
-            Debug.LogError($"Double add idSayEvent:{idSayEvent}");
+            //Debug.LogError($"Double add idSayEvent:{idSayEvent}");
         }
         else
         {

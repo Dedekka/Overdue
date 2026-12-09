@@ -573386,7 +573386,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1449977941}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1880772422155860377, guid: 882eb69ccdc2f7142a279083cf0e4e4d, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 882eb69ccdc2f7142a279083cf0e4e4d, type: 3}
@@ -573452,17 +573453,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce67e18e642302c41848b454a4828051, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Phone
---- !u!114 &4409850262043967939 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 812726835337413781, guid: 882eb69ccdc2f7142a279083cf0e4e4d, type: 3}
-  m_PrefabInstance: {fileID: 4409850262043967928}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9dfa5b682dcd46bda6128250e975f58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
 --- !u!114 &4409850262043967940 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6531680519727422354, guid: 882eb69ccdc2f7142a279083cf0e4e4d, type: 3}
@@ -575958,7 +575948,7 @@ PrefabInstance:
     - target: {fileID: 9118813099371766457, guid: 991444ae678f27348b2e57f512b63587, type: 3}
       propertyPath: _tvCamera
       value: 
-      objectReference: {fileID: 4409850262043967939}
+      objectReference: {fileID: 0}
     - target: {fileID: 9118813099371766457, guid: 991444ae678f27348b2e57f512b63587, type: 3}
       propertyPath: _buttonExit
       value: 

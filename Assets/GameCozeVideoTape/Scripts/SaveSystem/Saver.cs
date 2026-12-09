@@ -16,12 +16,11 @@ namespace SaveLoadSystem
         private AudioItemHolder _audioItemHolder;
         private PresentHolder _presentHolder;
         private CatHolder _catHolder;
-
         private SaveLoadStrategy _saveLoadSystem;
         public event Action OnSave;
         public event Action OnLoad;
 
-        public Saver(CassetteHolder cassette, SaveLoadStrategy saveLoadSystem, RackHolder rackHolder, HistoryHolder historyHolder, PlayerSayHolder playerSayHolder, FullScreenTutorialHolder fullScreenTutorialHolder, GoalControllerHolder goalControllerHolder, AudioItemHolder audioItemHolder, PresentHolder presentHolder)
+        public Saver(CassetteHolder cassette, SaveLoadStrategy saveLoadSystem, RackHolder rackHolder, HistoryHolder historyHolder, PlayerSayHolder playerSayHolder, FullScreenTutorialHolder fullScreenTutorialHolder, GoalControllerHolder goalControllerHolder, AudioItemHolder audioItemHolder, PresentHolder presentHolder, CatHolder catHolder)
         {
             _presentHolder = presentHolder;
             _audioItemHolder = audioItemHolder;
@@ -32,6 +31,7 @@ namespace SaveLoadSystem
             _playerSayHolder = playerSayHolder;
             _fullScreenTutorialHolder = fullScreenTutorialHolder;
             _goalControllerHolder = goalControllerHolder;
+            _catHolder = catHolder;
         }
 
         public void Initialize()
@@ -45,6 +45,7 @@ namespace SaveLoadSystem
             _saveLoadSystem.AddToSaveLoad(_audioItemHolder.SaveAudioItem);
             _saveLoadSystem.AddToSaveLoad(_audioItemHolder.SaveAudioItem);
             _saveLoadSystem.AddToSaveLoad(_presentHolder.SavePresent);
+            _saveLoadSystem.AddToSaveLoad(_catHolder.SaveCat);
         }
 
         public async UniTask Save()
@@ -59,6 +60,7 @@ namespace SaveLoadSystem
             _goalControllerHolder.Save();
             _audioItemHolder.Save();
             _presentHolder.Save();
+            _catHolder.Save();
             await _saveLoadSystem.SaveGame(SaveType.File);
         }
 
@@ -85,6 +87,7 @@ namespace SaveLoadSystem
             _rackHolder.UpdateItems();
             _presentHolder.UpdateItems();
             _audioItemHolder.UpdateItems();
+            _catHolder.UpdateItems();
         }
     }
 }

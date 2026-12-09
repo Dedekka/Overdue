@@ -7,11 +7,11 @@ public class CatHolder
     [field: SerializeField] public SaveCat SaveCat { get; private set; }
 
     public bool LoadedIsActive;
-
+    
     public event Action OnUpdateItems;
     public event Action OnSave;
 
-    public void AddPresentEvent(bool isActive)
+    public void AddStateCat(bool isActive)
     {
         if (SaveCat == null)
         {
