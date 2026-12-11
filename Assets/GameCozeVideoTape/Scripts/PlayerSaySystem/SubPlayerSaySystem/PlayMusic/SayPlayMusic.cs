@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public class SayPlayMusic : SayEvent
 {
     private PlayerSaySystem _playerSaySystem;
@@ -12,7 +10,9 @@ public class SayPlayMusic : SayEvent
 
     protected override void Complited()
     {
-        _playerSaySystem.ActiveDialogue(_idDialogue).Forget();
-        // Вызвать диалог 13 
+        if (_playerSaySystem.UseSayEvent(Id))
+        {
+            _playerSaySystem.ActiveDialogue(_idDialogue).Forget();
+        }
     }
 }

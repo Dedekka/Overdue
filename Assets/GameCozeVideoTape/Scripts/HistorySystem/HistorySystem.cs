@@ -1,4 +1,5 @@
 using Cysharp.Threading.Tasks;
+using SaveLoadSystem;
 using System;
 using System.Collections.Generic;
 using System.Threading;
@@ -8,6 +9,7 @@ using Zenject;
 
 public class HistorySystem : IInitializable, IDisposable
 {
+    public HistoryHolder HistoryHolder;
     private List<BazeEvent> _bazeEvents;
     private DataHistoryEvent _dataHistoryEvent;
     private ControlPhoneAnswer _controlPhoneAnswer;
@@ -22,8 +24,9 @@ public class HistorySystem : IInitializable, IDisposable
 
     public event Action<BazeEvent> OnActiveEvent;
 
-    public HistorySystem(ControlPhoneAnswer controlPhoneAnswer, ControlGameAnalytics controlGameAnalytics, DataHistoryEvent dataHistoryEvent, ControlPresentEvent controlPresentEvent, ControlHistoryEvent controlHistoryEvent)
+    public HistorySystem(ControlPhoneAnswer controlPhoneAnswer, ControlGameAnalytics controlGameAnalytics, DataHistoryEvent dataHistoryEvent, ControlPresentEvent controlPresentEvent, ControlHistoryEvent controlHistoryEvent, HistoryHolder historyHolder)
     {
+        HistoryHolder = historyHolder;
         _controlPhoneAnswer = controlPhoneAnswer;
         _dataHistoryEvent = dataHistoryEvent;
         _controlHistoryEvent = controlHistoryEvent;
@@ -35,37 +38,19 @@ public class HistorySystem : IInitializable, IDisposable
 
     public void Initialize()
     {
+        HistoryHolder.OnSave += OnSave;
+        HistoryHolder.OnUpdateItems += OnUpdateItems;
         SetBazeEvent();
     }
 
     public void Dispose()
     {
         ControlEndToken();
+
+        HistoryHolder.OnSave -= OnSave;
+        HistoryHolder.OnUpdateItems -= OnUpdateItems;
         _controlPhoneAnswer.OnEventComplited -= ComplitedHistoryEvent;
         _controlPresentEvent.OnEventComplited -= ComplitedHistoryEvent;
-    }
-
-    private void SetBazeEvent()
-    {
-        _dataHistoryEvent.GetBazeEvent(ref _bazeEvents);
-        ChangeCurrentEvent();
-
-        _controlPhoneAnswer.OnEventComplited += ComplitedHistoryEvent;
-        _controlPresentEvent.OnEventComplited += ComplitedHistoryEvent;
-    }
-
-    private void ChangeCurrentEvent()
-    {
-        if (_bazeEvents == null) { return; }
-        if (_countHistoryEvent >= _bazeEvents.Count) { return; }
-        _currentEvent = _bazeEvents[_countHistoryEvent];
-        Debug.Log($"ChangeCurrentEvent:{_currentEvent.IdEventHistory}");
-        if (_currentEvent.CountCassette < 0)
-        {
-            ControlEndToken();
-            _cancellationTokenSource = new CancellationTokenSource();
-            WaitPresentEvent(_cancellationTokenSource.Token).Forget();
-        }
     }
 
     public void ProgressHistory(int successInstall)
@@ -76,6 +61,7 @@ public class HistorySystem : IInitializable, IDisposable
         }
         if (_currentEvent == null) { return; }
         if (_waitCompliteEvent) { return; }
+        Debug.Log($"ProgressHistory, IdEventHistory:{_currentEvent.IdEventHistory}");
         if (_currentEvent.CountCassette <= successInstall)
         {
             OnActiveEvent?.Invoke(_currentEvent);
@@ -90,6 +76,43 @@ public class HistorySystem : IInitializable, IDisposable
         _countHistoryEvent++;
         Debug.Log($"UP_CountHistoryEvent:{_countHistoryEvent}");
         ChangeCurrentEvent();
+    }
+
+    private void OnUpdateItems()
+    {
+        _countHistoryEvent = HistoryHolder.LoadedIdEventHistory;
+    }
+
+    private void OnSave()
+    {
+        HistoryHolder.AddHistoryEvent(_countHistoryEvent);
+    }
+
+
+    private void SetBazeEvent()
+    {
+        _dataHistoryEvent.GetBazeEvent(ref _bazeEvents);
+
+        HistoryHolder.AddHistoryEvent(_countHistoryEvent);
+        //ChangeCurrentEvent(); // Обеспечивает срабатывание 1 события, нужно переработать
+        //под состояние когда игра будет загружаться
+
+        _controlPhoneAnswer.OnEventComplited += ComplitedHistoryEvent;
+        _controlPresentEvent.OnEventComplited += ComplitedHistoryEvent;
+    }
+
+    private void ChangeCurrentEvent()
+    {
+        if (_bazeEvents == null) { return; }
+        if (_countHistoryEvent >= _bazeEvents.Count) { return; }
+        _currentEvent = _bazeEvents[_countHistoryEvent];
+        //Debug.Log($"ChangeCurrentEvent:{_currentEvent.IdEventHistory}");
+        if (_currentEvent.CountCassette < 0)
+        {
+            ControlEndToken();
+            _cancellationTokenSource = new CancellationTokenSource();
+            WaitPresentEvent(_cancellationTokenSource.Token).Forget();
+        }
     }
 
     private void FindEvent(BazeEvent bazeEvent)

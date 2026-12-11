@@ -12,27 +12,27 @@ public class ControlSteamAchievement
     {
         if (!RequestStats()) { return; }
         _isSetAchievement = Steamworks.SteamUserStats.SetAchievement(name);
-        Debug.Log($"Achievement:{name}, SetAchievement:{_isSetAchievement}");
+        //Debug.Log($"Achievement:{name}, SetAchievement:{_isSetAchievement}");
         StoreState();
     }
      
     private bool RequestStats()
     {
         _isActiveSteam = SteamManager.Initialized;
-        Debug.Log($"IsActiveSteam:{_isActiveSteam}");
+        //Debug.Log($"IsActiveSteam:{_isActiveSteam}");
         return _isActiveSteam;
     }
 
     public void ClearAchievement(string name)
     {
         _isClearAchievement = Steamworks.SteamUserStats.ClearAchievement(name);
-        Debug.Log($"Achievement:{name}, IsClearAchievement:{_isClearAchievement}");
+        //Debug.Log($"Achievement:{name}, IsClearAchievement:{_isClearAchievement}");
         StoreState();
     }
 
     private void StoreState()
     {
         _isStoreState = Steamworks.SteamUserStats.StoreStats();
-        Debug.Log($"StoreState:{_isStoreState}");
+        //Debug.Log($"StoreState:{_isStoreState}");
     }
 }

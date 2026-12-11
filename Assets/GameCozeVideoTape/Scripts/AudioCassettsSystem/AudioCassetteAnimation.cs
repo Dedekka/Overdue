@@ -46,6 +46,7 @@ public class AudioCassetteAnimation
         //_returnSequence.Join(_currentAudioItem.transform.DORotateQuaternion(_preRecorderSlotPosition.rotation, fastTime));
         _returnSequence.Join(_currentAudioItem.transform.DORotateQuaternion(rotation, time));
         _returnSequence.Append(_currentAudioItem.transform.DOJump(position, power, 1, time));
+        _returnSequence.SetLink(_currentAudioItem.gameObject);
         _currentAudioItem.SetSequence(_returnSequence);
         //_returnSequence.OnComplete(() => _currentAudioItem.ChangeInteractState(true));
         //_returnSequence.Play();
@@ -62,6 +63,7 @@ public class AudioCassetteAnimation
         _recorderSequence.Join(_currentAudioItem.transform.DORotateQuaternion(rotation, time));
 
         _recorderSequence.Append(_currentAudioItem.transform.DOMove(position, fastTime));
+        _recorderSequence.SetLink(_currentAudioItem.gameObject);
         _currentAudioItem.SetSequence(_recorderSequence);
         //_recorderSequence.Play();
     }

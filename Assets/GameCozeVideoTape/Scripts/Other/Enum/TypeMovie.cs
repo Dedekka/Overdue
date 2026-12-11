@@ -16,7 +16,7 @@ public enum Genre
     Детектив = 12,
     Порно = 13,
     Хит = 14,
-    Опера = 15,
+    End = 15,
 }
 
 public enum SubFantasy

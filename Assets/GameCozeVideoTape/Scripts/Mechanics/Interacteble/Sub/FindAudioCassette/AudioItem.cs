@@ -33,7 +33,10 @@ public abstract class AudioItem : MonoBehaviour
     {
         _music.OnEnterCursor -= OnEnterCursor;
         _music.OnInteract -= OnInteract;
+        Disable();
     }
+
+    protected virtual void Disable() { }
 
     private void Awake()
     {

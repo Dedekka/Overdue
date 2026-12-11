@@ -63,6 +63,18 @@ public class TV : MonoBehaviour, ISloteble
         }
     }
 
+    public void OnLoadTv(CassetteObject tempcassette)
+    {
+        _tvSlot.gameObject.SetActive(false);
+        _cassetteObject = tempcassette;
+        tempcassette.OnPickUp += OnPickUp;
+    }
+
+    public int GetIdCassette()
+    {
+        return _cassetteObject== null ? -1: _cassetteObject.Id;
+    }
+
     private void Install()
     {
         IItemble tempItem = _playerInventory.Install(this);

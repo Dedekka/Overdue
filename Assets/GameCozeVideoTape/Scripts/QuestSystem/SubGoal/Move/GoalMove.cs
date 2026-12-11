@@ -7,7 +7,7 @@ public class GoalMove : Goal
     {
         _controlGameAnalytics = controlGameAnalytics;
     }
-
+    
     public override void Initialization(GoalController goalController)
     {
         _goalController = goalController;

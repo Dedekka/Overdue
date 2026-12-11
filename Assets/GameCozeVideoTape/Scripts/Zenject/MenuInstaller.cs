@@ -1,3 +1,4 @@
+using SaveLoadSystem;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
@@ -5,6 +6,7 @@ using Zenject;
 public class MenuInstaller : MonoInstaller
 {
     [Header("Buttons")]
+    [SerializeField] private Button _buttonContinueGame;
     [SerializeField] private Button _buttonNewGame;
     [SerializeField] private Button _buttonExit;
     [SerializeField] private Button _buttonSettings;
@@ -24,13 +26,14 @@ public class MenuInstaller : MonoInstaller
         BindControl();
     }
 
-
-
     private void BindSub()
     {
         Container.BindInterfacesAndSelfTo<ImporterButtonMenuControlLogic>()
           .AsSingle()
-          .WithArguments(_buttonNewGame, _buttonExit, _buttonFeedbackMenu);
+          .WithArguments(_buttonNewGame, _buttonExit, _buttonFeedbackMenu, _buttonContinueGame);
+
+        Container.BindInterfacesAndSelfTo<FileSaveLoadStrategy>()
+         .AsSingle();
     }
 
     private void BindControl()

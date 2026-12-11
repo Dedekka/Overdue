@@ -1,4 +1,5 @@
 using DG.Tweening.Plugins.Core.PathCore;
+using SaveLoadSystem;
 using System;
 using System.IO;
 using UnityEngine;
@@ -8,14 +9,18 @@ using Zenject;
 public class MenuControl : MonoBehaviour
 {
    [SerializeField] private Button _buttonFeedbackMenu;
+   [SerializeField] private Button _buttonContinueGame;
     private ControlSettings _controlSettings;
     private ControlSteamAchievement _controlSteamAchievement;
     private ControlVisibleCursor _visibleCursor;
     private ControlSteamState _controlSteamState;
+    private FileSaveLoadStrategy _fileSaveLoadStrategy;
+
 
     [Inject]
-    public void Construct(ControlSettings controlSettings, ControlSteamAchievement controlSteamAchievement, ControlVisibleCursor visibleCursor, ControlSteamState controlSteamState)
+    public void Construct(ControlSettings controlSettings, ControlSteamAchievement controlSteamAchievement, ControlVisibleCursor visibleCursor, ControlSteamState controlSteamState, FileSaveLoadStrategy fileSaveLoadStrategy)
     {
+        _fileSaveLoadStrategy = fileSaveLoadStrategy;
         _controlSettings = controlSettings;
         _controlSteamAchievement = controlSteamAchievement;
         _visibleCursor = visibleCursor;
@@ -28,9 +33,10 @@ public class MenuControl : MonoBehaviour
         Time.timeScale = 1.0f;
         _visibleCursor.SetVisibleState(true);
         _buttonFeedbackMenu.gameObject.SetActive(!_controlSettings.IsComplitedFeedback);
+        _buttonContinueGame.enabled = _fileSaveLoadStrategy.CheckLoadSaveFile();
         _controlSteamState.SetPlayerState(DataSteamStateKey.MainMenu);
         //Debug.Log($"Steam Inst:{SteamManager.Initialized}");
-# if UNITY_EDITOR
+# if UNITY_EDITOR || DEVELOPMENT_BUILD
         if (!SteamManager.Initialized) { return; }
        
         _controlSteamAchievement.ClearAchievement(DataAchievement.ACHIEVEMENT_1);

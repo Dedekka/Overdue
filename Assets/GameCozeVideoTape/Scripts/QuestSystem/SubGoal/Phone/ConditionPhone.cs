@@ -7,6 +7,7 @@ public class ConditionPhone : Condition
 
     public override void Initialization(GoalController goalController)
     {
+        base.Initialization(goalController);
         _listenerPhone = goalController.GoalContext.ListenerPhone.Phone;
         isComplited = false;
         SetSub();

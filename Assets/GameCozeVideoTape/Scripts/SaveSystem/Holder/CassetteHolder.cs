@@ -1,3 +1,4 @@
+using SaveLoadSystem;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -39,7 +40,8 @@ namespace SaveLoadSystem
             {
 
                 tempCassette = cassetteObject[i];
-                tempCassetteItem = LoadedItems[i];
+                tempCassetteItem = LoadedItems.Find((x)=>x.Id == tempCassette.Id);
+                //tempCassetteItem = LoadedItems[i];
 
                 if (tempCassette.Id != tempCassetteItem.Id)
                 {
@@ -51,6 +53,7 @@ namespace SaveLoadSystem
                 tempCassette.Rigidbody.useGravity = tempCassetteItem.UseGravity;
                 tempCassette.Collider.enabled = tempCassetteItem.IsCollider;
                 tempCassette.transform.parent = null;
+                tempCassette.CassetteEffects.Load((StateInstal)tempCassetteItem.StateInstal);
             }
         }
 
@@ -101,6 +104,7 @@ namespace SaveLoadSystem
                     IsKinematic = tempCassette.Rigidbody.isKinematic,
                     UseGravity = tempCassette.Rigidbody.useGravity,
                     IsCollider = tempCassette.Collider,
+                    StateInstal = (int)tempCassette.CassetteEffects.StateInstal
                 });
             }
             cassetteItems = items;

@@ -50,7 +50,7 @@ public class DialogSystemPlayerSay : IRealizerDialogueble
 
     public void EndDialog()
     {
-        Debug.Log($"EndDialog_ DialogSystemCall");
+        //Debug.Log($"EndDialog_ DialogSystemCall");
         _dialogSound.StopSound();
     }
 

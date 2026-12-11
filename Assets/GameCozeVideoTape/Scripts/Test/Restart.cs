@@ -1,3 +1,4 @@
+using Cysharp.Threading.Tasks;
 using SaveLoadSystem;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -6,15 +7,20 @@ using Zenject;
 
 public class Restart : MonoBehaviour
 {
+    private GoalController _goalController;
     private CutSceneController _cutSceneController;
     private Saver _saver;
     private ControlPhoneAnswer _phone;
     private RealizerPresent _realizerPresent;
     private ControlGameAnalytics _controlGameAnalytics;
 
+    private ControlSettings _controlSettings;
+
     [Inject]
-    private void Construct(Saver saver, RealizerPresent realizerPresent, ControlPhoneAnswer phone, ControlGameAnalytics controlGameAnalytics, CutSceneController cutSceneController)
+    private void Construct(Saver saver, RealizerPresent realizerPresent, ControlPhoneAnswer phone, ControlGameAnalytics controlGameAnalytics, CutSceneController cutSceneController, ControlSettings controlSettings, GoalController goalController)
     {
+        _goalController = goalController;
+        _controlSettings = controlSettings;
         _cutSceneController = cutSceneController;
         _saver = saver;
         _realizerPresent = realizerPresent;
@@ -26,9 +32,19 @@ public class Restart : MonoBehaviour
     {
         _saver.Initialize();
         _controlGameAnalytics.SendCompliteEvent(2);
+
+        if (!_controlSettings.IsNewGame && _saver.CheckLoadSaveFile())
+        {
+            _saver.Load();
+        }
+        else
+        {
+            //_cutSceneController.StartCutscene(1);
+            _goalController.ActiveGoal(TutorialEventType.OnMove);
+        }
     }
 
-#if UNITY_EDITOR
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
 
     private void Update()
     {
@@ -41,14 +57,14 @@ public class Restart : MonoBehaviour
         //    //ResetLevel();
         //}
 
-        //if (Keyboard.current.kKey.wasPressedThisFrame)
-        //{
-        //    SaveLevel();
-        //}
-        //if (Keyboard.current.lKey.wasPressedThisFrame)
-        //{
-        //    LoadLevel();
-        //}
+        if (Keyboard.current.kKey.wasPressedThisFrame)
+        {
+            SaveLevel();
+        }
+        if (Keyboard.current.lKey.wasPressedThisFrame)
+        {
+            LoadLevel();
+        }
         //if (Gamepad.current.bButton.wasPressedThisFrame)
         //{
 
@@ -69,23 +85,23 @@ public class Restart : MonoBehaviour
             });
         }
 
-        //if (Keyboard.current.digit2Key.wasPressedThisFrame)
-        //{
-        //    _realizerPresent.SetCallData(new CallData()
-        //    {
-        //        IdCassetts = 0,
-        //        IDPresent = 3
-        //    });
-        //}
+        if (Keyboard.current.digit2Key.wasPressedThisFrame)
+        {
+            _realizerPresent.SetCallData(new PresentEvent()
+            {
+                IDCassette = 0,
+                IDPresent = 3
+            });
+        }
 
-        //if (Keyboard.current.digit3Key.wasPressedThisFrame)
-        //{
-        //    _realizerPresent.SetCallData(new CallData()
-        //    {
-        //        IdCassetts = 0,
-        //        IDPresent = 6
-        //    });
-        //}
+        if (Keyboard.current.digit3Key.wasPressedThisFrame)
+        {
+            _realizerPresent.SetCallData(new PresentEvent()
+            {
+                IDCassette = 0,
+                IDPresent = 6
+            });
+        }
 
         //if (Keyboard.current.digit4Key.wasPressedThisFrame)
         //{
@@ -102,14 +118,14 @@ public class Restart : MonoBehaviour
         Application.Quit();
     }
 
-    private void ResetLevel()
-    {
-        SceneManager.LoadScene(1);
-    }
+    //private void ResetLevel()
+    //{
+    //    SceneManager.LoadScene(1);
+    //}
 
     private void SaveLevel()
     {
-        _saver.Save();
+        _saver.Save().Forget();
     }
 
     private void LoadLevel()

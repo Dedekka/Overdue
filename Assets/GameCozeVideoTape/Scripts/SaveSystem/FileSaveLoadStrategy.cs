@@ -54,6 +54,11 @@ namespace SaveLoadSystem
             //Debug.Log("Save Success");
         }
 
+        public bool CheckLoadSaveFile()
+        {
+            return File.Exists(SaveFilePath);
+        }
+
         public SaveLoadData[] Load()
         {
             if (!File.Exists(SaveFilePath))
@@ -71,7 +76,7 @@ namespace SaveLoadSystem
                     return null;
                 }
 
-                Debug.Log($"Save to {SaveFilePath}");
+                Debug.Log($"Get Load to {SaveFilePath}");
                 return JsonConvert.DeserializeObject<SaveFile>(serializedFile).Data.ToArray();
             }
             catch (Exception e)

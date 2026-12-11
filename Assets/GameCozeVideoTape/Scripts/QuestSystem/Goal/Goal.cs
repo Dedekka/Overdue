@@ -64,6 +64,7 @@ public abstract class Goal
         for (int i = 0; i < Conditions.Count; i++)
         {
             Conditions[i].OnComplited -= OnComplitedCondition;
+            Conditions[i].Stop();
         }
     }
 

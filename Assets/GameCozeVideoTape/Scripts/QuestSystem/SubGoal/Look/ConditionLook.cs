@@ -9,6 +9,7 @@ public class ConditionLook : Condition
 
     public override void Initialization(GoalController goalController)
     {
+        base.Initialization(goalController);
         _listenerInputMove = goalController.GoalContext.ListenerInputMove;
         SetSub();
     }

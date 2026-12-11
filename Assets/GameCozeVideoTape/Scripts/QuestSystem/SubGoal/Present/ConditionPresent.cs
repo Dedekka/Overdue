@@ -7,6 +7,7 @@ public class ConditionPresent : Condition
 
     public override void Initialization(GoalController goalController)
     {
+        base.Initialization(goalController);
         _listenerInventory = goalController.GoalContext.ListenerInventory.InventoryPresent;
         isComplited = false;
         SetSub();

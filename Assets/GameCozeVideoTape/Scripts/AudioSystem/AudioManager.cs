@@ -52,7 +52,7 @@ public class AudioManager : IDisposable
     [Header("Cat")]
     private EventReference _cat_idle;
     private EventReference _cat_meow;
-    private EventInstance _CatInstance;
+    private EventInstance _catInstance;
     private Transform _soundCatPoint;
 
 
@@ -86,6 +86,9 @@ public class AudioManager : IDisposable
         StopSmartEvent(ref _musicInstance);
         StopSmartEvent(ref _ringInstance);
         StopSmartEvent(ref _doorInstance);
+        StopSmartEvent(ref _catInstance);
+        StopSmartEvent(ref _ganreInstance);
+
     }
 
     public void PauseVoise(bool isPause)
@@ -152,8 +155,8 @@ public class AudioManager : IDisposable
 
     public void PlayCatIdle()
     {
-        PlayPositionEvent(ref _cat_idle, ref _CatInstance, _soundCatPoint.position);
-        _CatInstance.start();
+        PlayPositionEvent(ref _cat_idle, ref _catInstance, _soundCatPoint.position);
+        _catInstance.start();
     }
 
     public void PlayCatMeow()

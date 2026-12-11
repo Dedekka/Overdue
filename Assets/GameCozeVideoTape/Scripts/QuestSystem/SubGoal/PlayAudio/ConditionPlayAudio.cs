@@ -12,6 +12,7 @@ public class ConditionPlayAudio : Condition
 
     public override void Initialization(GoalController goalController)
     {
+        base.Initialization(goalController);
         isComplited = false;
         SetSub();
         Debug.Log($"{this.GetType()} Initialization");

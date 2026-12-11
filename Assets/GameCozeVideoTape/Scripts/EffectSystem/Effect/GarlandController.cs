@@ -15,6 +15,8 @@ public class GarlandController : MonoBehaviour
     private Rack _rack;
     private int _maxLamp;
     private int _freeSlot;
+    private bool _isComplited;
+    private bool _isActive;
 
 
     [Inject]
@@ -26,6 +28,8 @@ public class GarlandController : MonoBehaviour
         _finderFreeSlot = finderFreeSlot;
         _maxLamp = _garlands.Count;
         _controlSteamAchievement = controlSteamAchievement;
+        _isComplited = false;
+        _isActive = false;
     }
 
     private void Awake()
@@ -35,29 +39,21 @@ public class GarlandController : MonoBehaviour
 
     private void Start()
     {
-        _freeSlot = _finderFreeSlot.CountFreeSlot(_rack);
+        FindFreeSlot();
     }
 
     private void OnEnable()
     {
         _rack.OnChanheCountSuccessInstall += CheckContinueInstall;
+        _rack.OnClearGarland += LoadGarland;
     }
 
     private void OnDisable()
     {
         _rack.OnChanheCountSuccessInstall -= CheckContinueInstall;
+        _rack.OnClearGarland -= LoadGarland;
     }
 
-    private void CheckContinueInstall()
-    {
-        if (_rack.CountSuccessInstall == _freeSlot)
-        {
-            _rack.OnChanheCountSuccessInstall -= CheckContinueInstall;
-            StartEffect().Forget();
-            _audioManager.PlayGarlandActive();
-            _controlSteamAchievement.SetAchievement(DataAchievement.ACHIEVEMENT_2);
-        }
-    }
 
     [ContextMenu("StartEffect")]
     public async UniTask StartEffect()
@@ -66,23 +62,57 @@ public class GarlandController : MonoBehaviour
         {
             await ChangeLight(_garlands[i], i);
         }
-        OnDisable();
+        //OnDisable();
+    }
+
+    private void LoadGarland()
+    {
+        FindFreeSlot();
+        _isComplited = _rack.CountSuccessInstall == _freeSlot;
+        _isActive = _isComplited;
+        float emissiveStrengh = _isComplited ? _effectSettings.EmissiveStrenghRange.y : _effectSettings.EmissiveStrenghRange.x;
+
+        for (int i = 0; i < _garlands.Count; i++)
+        {
+            _garlandRender.ChangeLight(_garlands[i], emissiveStrengh);
+        }
+    }
+
+    private void CheckContinueInstall()
+    {
+        if (_isActive) { return; }
+        //if (_activeGarland.Status == UniTaskStatus.Canceled) { return; }
+
+        //Debug.Log($"CheckContinueInstall, CountSuccessInstall:{_rack.CountSuccessInstall} ,_freeSlot:{_freeSlot}");
+        if (_rack.CountSuccessInstall == _freeSlot)
+        {
+            _isActive = true;
+            StartEffect().Forget();
+            _audioManager.PlayGarlandActive();
+            _controlSteamAchievement.SetAchievement(DataAchievement.ACHIEVEMENT_2);
+        }
     }
 
     private async UniTask ChangeLight(Renderer lamp, int count)
     {
         float coefficient = (float)count / _maxLamp;
         coefficient = 1 - coefficient;
-
+        
         Debug.Log($"count:{count}, _maxLamp:{_maxLamp} coefficient:{coefficient}, EmissiveSpeed:{_effectSettings.EmissiveSpeed * coefficient}");
-        bool isComplited = false;
+        _isComplited = false;
         float emissiveStrengh = _effectSettings.EmissiveStrenghRange.x;
         DOTween.To(() => emissiveStrengh, x => emissiveStrengh = x, _effectSettings.EmissiveStrenghRange.y, _effectSettings.EmissiveSpeed * coefficient)
             .SetEase(Ease.InOutBounce)
             .OnUpdate(() => _garlandRender.ChangeLight(lamp, emissiveStrengh))
-            .OnComplete(() => isComplited = true)
+            .OnComplete(() => _isComplited = true)
+            .SetLink(gameObject)
             .Play();
 
-        await UniTask.WaitUntil(() => isComplited);
+        await UniTask.WaitUntil(() => _isComplited);
+    }
+
+    private void FindFreeSlot()
+    {
+        _freeSlot = _finderFreeSlot.CountFreeSlot(_rack);
     }
 }

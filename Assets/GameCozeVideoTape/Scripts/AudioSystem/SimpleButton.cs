@@ -6,7 +6,14 @@ using UnityEngine.UI;
 public class SimpleButton : Button
 {
     public event Action OnEnter;
+    public event Action OnDeactive;
     private bool isEnter;
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        OnDeactive?.Invoke();
+    }
 
     public void Disable()
     {

@@ -1125,6 +1125,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuControl
   _buttonFeedbackMenu: {fileID: 214517183}
+  _buttonContinueGame: {fileID: 2115203202}
 --- !u!114 &623038264
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1429,6 +1430,17 @@ MonoBehaviour:
   references:
     version: 2
     RefIds: []
+--- !u!114 &871205076 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5067634884494728271, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
+  m_PrefabInstance: {fileID: 1263714628746786004}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c3d65b9a5b6e6d4198847f1cb1c4db8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SimpleSlider
 --- !u!1 &881103334
 GameObject:
   m_ObjectHideFlags: 0
@@ -2153,6 +2165,8 @@ MonoBehaviour:
   _sliderVoice: {fileID: 1263714628746786006}
   _sliderMusic: {fileID: 1263714628746786005}
   _sliderSensitivity: {fileID: 2051241099}
+  _autoSave: {fileID: 871205076}
+  _autoSaveString: {fileID: 1507040339}
   _buttonLanguageR: {fileID: 1263714628746786010}
   _buttonLanguageL: {fileID: 1263714628746786009}
   _pageButtons:
@@ -2531,6 +2545,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1492819325}
   m_CullTransparentMesh: 1
+--- !u!114 &1507040339 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5117368649184682200, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
+  m_PrefabInstance: {fileID: 1263714628746786004}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56eb0353ae6e5124bb35b17aff880f16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Components.LocalizeStringEvent
 --- !u!114 &1525607376 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2548275801402609867, guid: 5ad514e1cd956694ab48ded861248037, type: 3}
@@ -2605,6 +2630,8 @@ MonoBehaviour:
     SoundUi: 1
   - Selectable: {fileID: 1251191351}
     SoundUi: 1
+  - Selectable: {fileID: 2115203202}
+    SoundUi: 0
   _selectUiSoundSlider:
   - {fileID: 1263714628746786008}
   - {fileID: 1263714628746786007}
@@ -3462,6 +3489,7 @@ GameObject:
   - component: {fileID: 2115203201}
   - component: {fileID: 2115203200}
   - component: {fileID: 2115203202}
+  - component: {fileID: 2115203203}
   m_Layer: 5
   m_Name: ButtonContinue
   m_TagString: Untagged
@@ -3536,9 +3564,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 2115203198}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: c92ba00ccd435fd4d8c1c1c9cf1f742d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_EditorClassIdentifier: Assembly-CSharp::SimpleButton
   m_Navigation:
     m_Mode: 3
     m_WrapAround: 0
@@ -3546,13 +3574,13 @@ MonoBehaviour:
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
     m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
+  m_Transition: 2
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
     m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.6509434, g: 0.6509434, b: 0.6509434, a: 0.5019608}
+    m_DisabledColor: {r: 1, g: 1, b: 1, a: 0.20392157}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
   m_SpriteState:
@@ -3566,11 +3594,37 @@ MonoBehaviour:
     m_PressedTrigger: Pressed
     m_SelectedTrigger: Selected
     m_DisabledTrigger: Disabled
-  m_Interactable: 0
-  m_TargetGraphic: {fileID: 860518501}
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 2115203200}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2046968913}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+--- !u!114 &2115203203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2115203198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e710b4134968b404db82ba674ea62d0e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChangerColor
+  _text: {fileID: 860518501}
+  _disableColor: {r: 0.4528302, g: 0.4528302, b: 0.4528302, a: 1}
 --- !u!1 &2123934437
 GameObject:
   m_ObjectHideFlags: 0
@@ -3600,6 +3654,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e0c28d82fcadde4c993d8f7d10bb45a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MenuInstaller
+  _buttonContinueGame: {fileID: 2115203202}
   _buttonNewGame: {fileID: 1668534128}
   _buttonExit: {fileID: 409786293}
   _buttonSettings: {fileID: 223868435}
@@ -3632,6 +3687,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 885082163}
     m_Modifications:
+    - target: {fileID: 550148721943381299, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 550148721943381299, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 734075512493492009, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1623232853774482366, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3712,45 +3779,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3171134984774073052, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3280196571434670038, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3315876384117025379, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3986797673224358044, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4842978690855604870, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
       propertyPath: m_Name
       value: PanelSettings
       objectReference: {fileID: 0}
-    - target: {fileID: 4842978690855604870, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
-      propertyPath: m_IsActive
+    - target: {fileID: 5067634884494728271, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
+      propertyPath: m_Value
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5141707869680313717, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
+      propertyPath: m_AnchorMax.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7853049863283907226, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
+    - target: {fileID: 5141707869680313717, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7889207236447401872, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
+    - target: {fileID: 5141707869680313717, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 7997791818954885669, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
+    - target: {fileID: 5392625713541998447, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8622829873520863450, guid: 4b43bc9e552adc4488e56e7748472399, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
