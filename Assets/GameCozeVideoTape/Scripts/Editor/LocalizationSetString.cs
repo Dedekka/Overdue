@@ -8,7 +8,7 @@ using UnityEngine.Localization.PropertyVariants;
 
 public class LocalizationSetString : EditorWindow
 {
-    [MenuItem("GameObject/Set Localization ")]
+    [MenuItem("GameObject/Set Localization #a")]
     public static void SetAsDebug()
     {
         GameObject selectedObject = Selection.activeGameObject as GameObject;
