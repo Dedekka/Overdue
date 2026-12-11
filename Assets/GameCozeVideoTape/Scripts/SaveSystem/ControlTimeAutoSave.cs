@@ -1,9 +1,6 @@
 using System;
-using System.Collections.Generic;
-using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
-using static Unity.VisualScripting.Icons;
 
 public class ControlTimeAutoSave : IInitializable, IDisposable
 {
@@ -65,7 +62,7 @@ public class ControlTimeAutoSave : IInitializable, IDisposable
             AutoSaveState.minutes_30 => 1,
             _ => 0
         };
-        
+
         return value;
     }
 }

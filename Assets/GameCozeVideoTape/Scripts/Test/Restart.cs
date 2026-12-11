@@ -39,7 +39,7 @@ public class Restart : MonoBehaviour
         }
         else
         {
-            //_cutSceneController.StartCutscene(1);
+            _cutSceneController.StartCutscene(1);
             _goalController.ActiveGoal(TutorialEventType.OnMove);
         }
     }

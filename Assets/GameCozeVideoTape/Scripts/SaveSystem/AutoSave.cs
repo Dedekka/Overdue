@@ -59,7 +59,7 @@ public class AutoSave : IInitializable, ITickable, IDisposable
     {
         float timeWaitAutoSave = (int)_controlTimeAutoSave.TimeWaitAutoSave;
         _isActive = timeWaitAutoSave > 0;
-        float minutes = timeWaitAutoSave;// * 60f;
+        float minutes = timeWaitAutoSave * 60f;
         return minutes;
     }
 
