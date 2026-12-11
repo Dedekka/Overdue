@@ -118,10 +118,10 @@ public class Restart : MonoBehaviour
         Application.Quit();
     }
 
-    private void ResetLevel()
-    {
-        SceneManager.LoadScene(1);
-    }
+    //private void ResetLevel()
+    //{
+    //    SceneManager.LoadScene(1);
+    //}
 
     private void SaveLevel()
     {

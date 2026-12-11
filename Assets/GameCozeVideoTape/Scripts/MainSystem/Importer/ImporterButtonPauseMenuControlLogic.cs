@@ -28,28 +28,25 @@ public class ImporterButtonPauseMenuControlLogic : IInitializable, IDisposable
 
     public void Initialize()
     {
-        //_buttonBackMenu.onClick.AddListener(() => BackMenu());
-        //_buttonExit.onClick.AddListener(() => Exit());
         _buttonBackMenu.onClick.AddListener(() => WaitSave(BackMenu).Forget());
         _buttonExit.onClick.AddListener(() => WaitSave(Exit).Forget());
     }
 
+    public async UniTask WaitSave(Action action)
+    {
+        await _saver.Save();
+        action?.Invoke();
+    }
+
     private void BackMenu()
     {
-        // Сохранить прогресс
         _controlLogic.BackMenu();
     }
 
     private void Exit()
     {
-        // Сохранить прогресс
         _controlLogic.Exit();
     }
 
-    private async UniTask WaitSave(Action action)
-    {
-        await UniTask.Yield();
-        //await _saver.Save();
-        action?.Invoke();
-    }
+  
 }

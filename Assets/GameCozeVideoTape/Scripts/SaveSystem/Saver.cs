@@ -83,9 +83,9 @@ namespace SaveLoadSystem
             _goalControllerHolder.UpdateItems();
             _playerSayHolder.UpdateItems();
             _historyHolder.UpdateItems();
-            _cassetteHolder.UpdateItems();
             _rackHolder.UpdateItems();
             _presentHolder.UpdateItems();
+            _cassetteHolder.UpdateItems();
             _audioItemHolder.UpdateItems();
             _catHolder.UpdateItems();
         }

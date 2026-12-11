@@ -88,6 +88,7 @@ public class AudioManager : IDisposable
         StopSmartEvent(ref _doorInstance);
         StopSmartEvent(ref _catInstance);
         StopSmartEvent(ref _ganreInstance);
+
     }
 
     public void PauseVoise(bool isPause)

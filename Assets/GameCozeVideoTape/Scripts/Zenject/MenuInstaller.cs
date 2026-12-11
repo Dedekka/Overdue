@@ -26,8 +26,6 @@ public class MenuInstaller : MonoInstaller
         BindControl();
     }
 
-
-
     private void BindSub()
     {
         Container.BindInterfacesAndSelfTo<ImporterButtonMenuControlLogic>()

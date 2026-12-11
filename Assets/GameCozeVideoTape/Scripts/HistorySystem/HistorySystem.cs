@@ -43,8 +43,6 @@ public class HistorySystem : IInitializable, IDisposable
         SetBazeEvent();
     }
 
-
-
     public void Dispose()
     {
         ControlEndToken();

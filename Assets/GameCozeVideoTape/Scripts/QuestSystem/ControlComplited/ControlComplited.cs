@@ -1,5 +1,6 @@
 using SaveLoadSystem;
 using System.Collections.Generic;
+using UnityEngine;
 
 public class ControlComplited
 {
@@ -27,6 +28,7 @@ public class ControlComplited
 
         _historyHolder.AddComplitedEvents(_currentComplitedEvents);
         _complitedEvents = _factoryComplited.GetComplitedEvents();
+        Debug.Log("ControlComplited, Initialization");
         ChangeComplitedEvents();
         SubHistorySystem();
     }
@@ -35,22 +37,25 @@ public class ControlComplited
     {
         _historyHolder.OnSave -= OnSave;
         _historyHolder.OnUpdateItems -= OnUpdateItems;
+        UnSubHistorySystem();
     }
 
     public void ChangeComplitedEvents()
     {
         _currentComplitedEvents++;
         _currentComplitedEvent = _complitedEvents.Find((x) => x.Id == _currentComplitedEvents);
-
-        if (_currentComplitedEvent == null)
-        {
-            UnSubHistorySystem();
-        }
+        Debug.Log("ControlComplited, ChangeComplitedEvents");
+        //if (_currentComplitedEvent == null)
+        //{
+        //    UnSubHistorySystem();
+        //}
     }
 
     private void OnUpdateItems()
     {
         _currentComplitedEvents = _historyHolder.LoadedComplitedEvents;
+        _currentComplitedEvent = _complitedEvents.Find((x) => x.Id == _currentComplitedEvents);
+        Debug.Log("ControlComplited, OnUpdateItems");
     }
 
     private void OnSave()

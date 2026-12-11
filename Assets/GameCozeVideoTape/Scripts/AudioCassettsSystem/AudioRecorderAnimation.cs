@@ -56,6 +56,7 @@ public class AudioRecorderAnimation //: IInitializable
         _changeStateCoverPlate = DOTween.Sequence();
         _changeStateCoverPlate.Append(_coverPlate.DOLocalRotate(CoverPlateOpen, _timeCoverPlate));
         _changeStateCoverPlate.Append(_coverPlate.DOLocalRotate(CoverPlateCloset, _timeCoverPlate).SetDelay(_delayOpen));
+        _changeStateCoverPlate.SetLink(_coverPlate.gameObject);
         _changeStateCoverPlate.Play();
     }
 

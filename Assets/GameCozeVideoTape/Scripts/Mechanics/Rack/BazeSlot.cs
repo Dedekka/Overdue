@@ -46,7 +46,7 @@ public class BazeSlot : MonoBehaviour, ISloteble
     public void Load(CassetteObject cassetteObject)
     {
         _cassetteObject = cassetteObject;
-        Debug.Log($"BazeSlot, Load:{_cassetteObject.Id}");
+        //Debug.Log($"BazeSlot, Load:{_cassetteObject.Id}");
         SubPickUp(false);
         _slot.gameObject.SetActive(false);
         _isCorrectInstall = _subGenreShelf.CheckCorrectSlot(_cassetteObject);

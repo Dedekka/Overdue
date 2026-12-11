@@ -1,5 +1,4 @@
 using SaveLoadSystem;
-using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
@@ -318,6 +317,11 @@ public class GameInstaller : MonoInstaller
 
         Container.BindInterfacesAndSelfTo<Saver>()
            .AsSingle();
+
+        Container.BindInterfacesAndSelfTo<AutoSave>()
+           .AsSingle();
+
+       
     }
 
     private void BindPauseSystem()

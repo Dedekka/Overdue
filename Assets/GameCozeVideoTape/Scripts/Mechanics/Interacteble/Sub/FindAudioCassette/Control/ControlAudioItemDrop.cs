@@ -18,7 +18,7 @@ public class ControlAudioItemDrop : IDisposable, IInitializable
 
     public void Initialize()
     {
-        Debug.Log("ControlAudioItemDrop, Initialize");
+        //Debug.Log("ControlAudioItemDrop, Initialize");
         _audioItemHolder.OnSave += OnSave;
         _audioItemHolder.OnUpdateItems += OnUpdateItems;
         FindAudioItemDrop();
@@ -38,7 +38,7 @@ public class ControlAudioItemDrop : IDisposable, IInitializable
     private void FindAudioItemDrop()
     {
         if (_audioItemDrops != null) { return; }
-        Debug.Log($"ControlAudioItemDrop, FindAudioItemDrop");
+        //Debug.Log($"ControlAudioItemDrop, FindAudioItemDrop");
         _audioItemDrops = GameObject.FindObjectsByType<AudioItemDrop>(FindObjectsInactive.Include, FindObjectsSortMode.None).ToList();
         for (int i = 0; i < _audioItemDrops.Count; i++)
         {
@@ -86,19 +86,19 @@ public class ControlAudioItemDrop : IDisposable, IInitializable
         {
             FindAudioItemDrop();
         }
-        Debug.Log($"ControlAudioItemDrop, ActiveAudioItemDrop");
+        //Debug.Log($"ControlAudioItemDrop, ActiveAudioItemDrop");
         AudioItemDrop audioItemDrop;
-        Debug.Log($"IdUpAudioItem.Count, {IdUpAudioItem.Count}");
+        //Debug.Log($"IdUpAudioItem.Count, {IdUpAudioItem.Count}");
         foreach (var item in IdUpAudioItem)
         {
-            Debug.Log($"ControlAudioItemDrop, IdUpAudioItem, ID:{item}");
-            Debug.Log($"ControlAudioItemDrop, _audioItemDrops.Count:{_audioItemDrops.Count}");
+            //Debug.Log($"ControlAudioItemDrop, IdUpAudioItem, ID:{item}");
+            //Debug.Log($"ControlAudioItemDrop, _audioItemDrops.Count:{_audioItemDrops.Count}");
 
             audioItemDrop = _audioItemDrops.Find((x) => x.Id == item);
 
             if (audioItemDrop == null) { return; }
 
-            Debug.Log($"ControlAudioItemDrop, ActiveAudioItemDrop, ID:{item}");
+            //Debug.Log($"ControlAudioItemDrop, ActiveAudioItemDrop, ID:{item}");
             audioItemDrop.ActiveAudioSlot();
         }
     }
