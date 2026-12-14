@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using UnityEngine.UI;
 using Zenject;
 
 public class GamepadInstaller : MonoInstaller
 {
     [SerializeField] private GamePadUiSettings _gamePadUiSettings;
     //[SerializeField] private GamepadSettings _gamepadSettings;
-    [SerializeField] private List<GameObject> _selectedPanel;
+    [SerializeField] private List<ButtonIndex> _selectedPanel;
     [SerializeField] private List<GamepadButtonData> _gamepadButtonData;
 
 
@@ -21,7 +21,7 @@ public class GamepadInstaller : MonoInstaller
         //BindGamepadVibration();
     }
 
-   
+
     private void FindSub()
     {
         Container.Bind<DataTagTypeDevice>()
@@ -59,7 +59,7 @@ public class GamepadInstaller : MonoInstaller
         Container.BindInterfacesAndSelfTo<GamePadMenu>()
        .AsSingle()
        .WithArguments(_selectedPanel);
-        
+
         Container.BindInterfacesAndSelfTo<GamePadVisibleUi>()
        .AsSingle()
        .WithArguments(_gamepadButtonData);
@@ -98,6 +98,13 @@ public class GamepadInstaller : MonoInstaller
         Container.BindInterfacesAndSelfTo<ImporterMenuInputControlDevice>()
          .AsSingle();
 
-       
+
     }
+}
+
+[Serializable]
+public class ButtonIndex
+{
+    public int IdPage;
+    public Button NextPage;
 }

@@ -5,10 +5,10 @@ using Zenject;
 
 public class GamePadMenu : IInitializable
 {
-    private List<GameObject> _selectedPanel;
+    private List<ButtonIndex> _selectedPanel;
     private EventSystem _eventSystem;
 
-    public GamePadMenu(List<GameObject> selectedPanel)
+    public GamePadMenu(List<ButtonIndex> selectedPanel)
     {
         _selectedPanel = selectedPanel;
     }
@@ -38,7 +38,8 @@ public class GamePadMenu : IInitializable
 
         if (_eventSystem == null) { isSuccess = false; }
 
-        if (index >= _selectedPanel.Count) { isSuccess = false; }
+        //if (index >= _selectedPanel.Count) { isSuccess = false; }
+        if (!_selectedPanel.Exists((x) => x.IdPage == index)) { isSuccess = false; }
 
         //Debug.Log($"CheckButton, _eventSystem ={_eventSystem == null}, index >= _selectedPanel.Count {index >= _selectedPanel.Count}");
         return isSuccess;
@@ -46,8 +47,11 @@ public class GamePadMenu : IInitializable
 
     private void ChangeButton(int index)
     {
-        GameObject SelectedGameObject = _selectedPanel[index];
-        _eventSystem.SetSelectedGameObject(SelectedGameObject);
+        //GameObject SelectedGameObject = _selectedPanel[index];
+        ButtonIndex SelectedGameObject = _selectedPanel.Find((x) => x.IdPage == index);
+        if (SelectedGameObject == null) { return; }
+        GameObject SelectedObject = SelectedGameObject.NextPage.gameObject;
+        _eventSystem.SetSelectedGameObject(SelectedObject);
     }
 
     public void ChangeButton(GameObject SelectedGameObject)

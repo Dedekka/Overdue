@@ -19,6 +19,9 @@ public class SettingsInstaller : MonoInstaller
     [Header("Language")]
     [SerializeField] private Button _buttonLanguageR;
     [SerializeField] private Button _buttonLanguageL;
+    [Header("ActivePanel")]
+    [SerializeField] private List<GameObject> _closeObject;
+    [SerializeField] private PageButton _settigsPanel;
     [SerializeField] private List<PageButton> _pageButtons;
 
     public override void InstallBindings()
@@ -50,7 +53,8 @@ public class SettingsInstaller : MonoInstaller
           .AsSingle();
 
         Container.BindInterfacesAndSelfTo<ControlPanelSettings>()
-          .AsSingle();
+          .AsSingle()
+          .WithArguments(_settigsPanel, _closeObject);
 
         Container.BindInterfacesAndSelfTo<ControlTimeAutoSave>()
           .AsSingle()
