@@ -51,6 +51,7 @@ Transform:
   - {fileID: 3212240330979816391}
   - {fileID: 5177934591982722458}
   - {fileID: 3868441955253860976}
+  - {fileID: 5468834047878940518}
   m_Father: {fileID: 5469793838121500178}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7044845725981146782
@@ -88,6 +89,7 @@ MonoBehaviour:
   - {fileID: 8400273270181811236}
   - {fileID: 5218962440454769055}
   - {fileID: 4305769675602872388}
+  - {fileID: 7161202369035470755}
   _installerPrefabs: []
   _autoRun: 1
   OnPreInstall:
@@ -952,6 +954,50 @@ MonoBehaviour:
   _phoneHand: {fileID: 0}
   _phoneBody: {fileID: 0}
   _slot_Phone: {fileID: 0}
+--- !u!1 &7330795218577822345
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5468834047878940518}
+  - component: {fileID: 7161202369035470755}
+  m_Layer: 0
+  m_Name: DebugInstaller
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5468834047878940518
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7330795218577822345}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 53495480388798514}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7161202369035470755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7330795218577822345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7d8b5356a2af654a992d4572d0df057, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DebugInstaller
 --- !u!1 &8068467903162985689
 GameObject:
   m_ObjectHideFlags: 0

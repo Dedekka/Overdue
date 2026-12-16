@@ -22,11 +22,12 @@ public class PresentEventManager
         _presentEvent = presentEvent;
     }
 
-    public void ActiveEvent()
+    public void ActiveEvent(bool isSendEvent)
     {
         CheckCorrectID(_presentEvent.IDCassette, _returnedMover.SetCallData);
         CheckCorrectID(_presentEvent.IDPresent, _presentSpawner.SetCallData);
         Debug.Log($"Active PresentEventManager");
+        if ( !isSendEvent ) { return; }
         OnEventComplited?.Invoke();
     }
 

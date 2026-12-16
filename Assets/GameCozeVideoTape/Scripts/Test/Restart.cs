@@ -15,10 +15,14 @@ public class Restart : MonoBehaviour
     private ControlGameAnalytics _controlGameAnalytics;
 
     private ControlSettings _controlSettings;
+    private ControlDebugTool _controlDebugTool;
+
+    private const string LoadPromo = "PromoScene";
 
     [Inject]
-    private void Construct(Saver saver, RealizerPresent realizerPresent, ControlPhoneAnswer phone, ControlGameAnalytics controlGameAnalytics, CutSceneController cutSceneController, ControlSettings controlSettings, GoalController goalController)
+    private void Construct(ControlDebugTool controlDebugTool,Saver saver, RealizerPresent realizerPresent, ControlPhoneAnswer phone, ControlGameAnalytics controlGameAnalytics, CutSceneController cutSceneController, ControlSettings controlSettings, GoalController goalController)
     {
+        _controlDebugTool = controlDebugTool;
         _goalController = goalController;
         _controlSettings = controlSettings;
         _cutSceneController = cutSceneController;
@@ -56,15 +60,20 @@ public class Restart : MonoBehaviour
         //    _cutSceneController.StartCutscene(3);
         //    //ResetLevel();
         //}
+        if (Keyboard.current.tKey.wasPressedThisFrame)
+        {
+            _controlDebugTool.ActiveTools();
+            //ResetLevel();
+        }
 
-        if (Keyboard.current.kKey.wasPressedThisFrame)
-        {
-            SaveLevel();
-        }
-        if (Keyboard.current.lKey.wasPressedThisFrame)
-        {
-            LoadLevel();
-        }
+        //if (Keyboard.current.kKey.wasPressedThisFrame)
+        //{
+        //    SaveLevel();
+        //}
+        //if (Keyboard.current.lKey.wasPressedThisFrame)
+        //{
+        //    LoadLevel();
+        //}
         //if (Gamepad.current.bButton.wasPressedThisFrame)
         //{
 
@@ -76,32 +85,32 @@ public class Restart : MonoBehaviour
         //    _realizerPresent.ActiveEvent();
         //}
 
-        if (Keyboard.current.digit1Key.wasPressedThisFrame)
-        {
-            _realizerPresent.SetCallData(new PresentEvent()
-            {
-                IDCassette = 0,
-                IDPresent = 1
-            });
-        }
+        //if (Keyboard.current.digit1Key.wasPressedThisFrame)
+        //{
+        //    _realizerPresent.SetCallData(new PresentEvent()
+        //    {
+        //        IDCassette = 0,
+        //        IDPresent = 1
+        //    });
+        //}
 
-        if (Keyboard.current.digit2Key.wasPressedThisFrame)
-        {
-            _realizerPresent.SetCallData(new PresentEvent()
-            {
-                IDCassette = 0,
-                IDPresent = 3
-            });
-        }
+        //if (Keyboard.current.digit2Key.wasPressedThisFrame)
+        //{
+        //    _realizerPresent.SetCallData(new PresentEvent()
+        //    {
+        //        IDCassette = 0,
+        //        IDPresent = 3
+        //    });
+        //}
 
-        if (Keyboard.current.digit3Key.wasPressedThisFrame)
-        {
-            _realizerPresent.SetCallData(new PresentEvent()
-            {
-                IDCassette = 0,
-                IDPresent = 6
-            });
-        }
+        //if (Keyboard.current.digit3Key.wasPressedThisFrame)
+        //{
+        //    _realizerPresent.SetCallData(new PresentEvent()
+        //    {
+        //        IDCassette = 0,
+        //        IDPresent = 6
+        //    });
+        //}
 
         //if (Keyboard.current.digit4Key.wasPressedThisFrame)
         //{

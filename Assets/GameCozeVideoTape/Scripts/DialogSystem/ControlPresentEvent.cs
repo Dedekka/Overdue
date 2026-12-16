@@ -35,9 +35,7 @@ public class ControlPresentEvent : IDisposable, IInitializable
     {
         _presentEffect.SetCallData(_presentEvent);
         _presentEventManager.SetCallData(_presentEvent);
-        _presentEventManager.ActiveEvent();
+        _presentEventManager.ActiveEvent(true);
         _presentEffect.ActivationPresentEffect();
     }
-
-   
 }
