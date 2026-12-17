@@ -42,7 +42,9 @@ MonoBehaviour:
   - {fileID: 7833122117494664109}
   - {fileID: 1792189686145488610}
   - {fileID: -3057010030862675582}
-  m_RendererFeatureMap: ad6b866f10d7b46ce216d22c0623df1882d19fdb925193d5
+  - {fileID: 6740000000000000713}
+  - {fileID: 6740000000000000714}
+  m_RendererFeatureMap: ad6b866f10d7b46ce216d22c0623df1882d19fdb925193d5c902223a4a4a895dca02223a4a4a895d
   m_UseNativeRenderPass: 1
   xrSystemData: {fileID: 0}
   postProcessData: {fileID: 11400000, guid: 41439944d30ece34e96484bdb6645b55, type: 2}
@@ -118,3 +120,41 @@ MonoBehaviour:
     BlurQuality: 0
     Falloff: 100
     SampleCount: -1
+--- !u!114 &6740000000000000713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e138e30f19ab446c8e7536c0b79623d7, type: 3}
+  m_Name: Storefront Grade
+  m_EditorClassIdentifier: Assembly-CSharp::StorefrontGradeFeature
+  m_Active: 1
+  injectionPoint: 550
+  fetchColorBuffer: 1
+  requirements: 1
+  passMaterial: {fileID: 2100000, guid: b6656c055a1e4c15aaf3bd231a95ef85, type: 2}
+  passIndex: 0
+  bindDepthStencilAttachment: 0
+--- !u!114 &6740000000000000714
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e138e30f19ab446c8e7536c0b79623d7, type: 3}
+  m_Name: Storefront Halation
+  m_EditorClassIdentifier: Assembly-CSharp::StorefrontGradeFeature
+  m_Active: 1
+  injectionPoint: 600
+  fetchColorBuffer: 1
+  requirements: 1
+  passMaterial: {fileID: 2100000, guid: 10290bf2b5b94c7c97c0c2d080a56717, type: 2}
+  passIndex: 0
+  bindDepthStencilAttachment: 0
