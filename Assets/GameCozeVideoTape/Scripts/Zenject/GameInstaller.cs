@@ -1,6 +1,4 @@
 using SaveLoadSystem;
-using System;
-using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
@@ -36,7 +34,6 @@ public class GameInstaller : MonoInstaller
     [SerializeField] private int _maxCassette;
 
     [Header("TV")]
-    [SerializeField] private CinemachineCamera _tvCamera;
     [SerializeField] private TV _tv;
     [Header("EventRealizer")]
     [SerializeField] private PackageSystem _packageSystem;
@@ -62,6 +59,17 @@ public class GameInstaller : MonoInstaller
         BindTv();
         BindRecorder();
         BindFullScreenTutorial();
+        BindSteamState();
+    }
+
+    private void BindSteamState()
+    {
+        Container.BindInterfacesAndSelfTo<ImporterSteamStatePauseSystem>()
+        .AsSingle();
+
+        Container.BindInterfacesAndSelfTo<RundomChangerSteamState>()
+        .AsSingle();
+
     }
 
     private void BindFullScreenTutorial()
@@ -71,9 +79,9 @@ public class GameInstaller : MonoInstaller
         .FromInstance(_fullScreenTutorialUi)
         .AsSingle();
 
-        Container.Bind<ControlFullScreenTutorial>()
+        Container.BindInterfacesAndSelfTo<ControlFullScreenTutorial>()
         .AsSingle();
-        
+
         Container.Bind<ListenerFailInstallCassete>()
         .AsSingle();
 
@@ -87,6 +95,10 @@ public class GameInstaller : MonoInstaller
         Container.Bind<AudioRecorder>()
        .FromInstance(_audioRecorder)
        .AsSingle();
+
+        Container.BindInterfacesAndSelfTo<ControlAudioItemDrop>()
+       .AsSingle()
+       .NonLazy();
     }
 
     private void BindTv()
@@ -94,10 +106,6 @@ public class GameInstaller : MonoInstaller
         Container.Bind<TV>()
         .FromInstance(_tv)
         .AsSingle();
-
-        Container.Bind<TVCameraControl>()
-         .AsSingle()
-         .WithArguments(_tvCamera);
 
         Container.Bind<VideoControl>()
          .AsSingle();
@@ -177,7 +185,7 @@ public class GameInstaller : MonoInstaller
            .FromResource(PathConst.DataPresentAsset)
            .AsSingle();
 
-      
+
 
         Container.Bind<DataPresentLanguage>()
            .FromResource(PathConst.DataPresentLanguageAsset)
@@ -283,8 +291,37 @@ public class GameInstaller : MonoInstaller
         Container.Bind<CassetteHolder>()
            .AsSingle();
 
+        Container.Bind<RackHolder>()
+       .AsSingle();
+
+        Container.Bind<HistoryHolder>()
+       .AsSingle();
+
+        Container.Bind<GoalControllerHolder>()
+       .AsSingle();
+
+        Container.Bind<AudioItemHolder>()
+       .AsSingle();
+
+        Container.Bind<PresentHolder>()
+       .AsSingle();
+
+        Container.Bind<CatHolder>()
+       .AsSingle();
+
+        Container.Bind<FullScreenTutorialHolder>()
+       .AsSingle();
+
+        Container.Bind<PlayerSayHolder>()
+       .AsSingle();
+
         Container.BindInterfacesAndSelfTo<Saver>()
            .AsSingle();
+
+        Container.BindInterfacesAndSelfTo<AutoSave>()
+           .AsSingle();
+
+       
     }
 
     private void BindPauseSystem()
@@ -328,8 +365,7 @@ public class GameInstaller : MonoInstaller
           .AsSingle()
           .WithArguments(_maxRack);
 
-        Container.Bind<RackHolder>()
-          .AsSingle();
+
 
         Container.Bind<ControlRackLanguage>()
           .AsSingle();

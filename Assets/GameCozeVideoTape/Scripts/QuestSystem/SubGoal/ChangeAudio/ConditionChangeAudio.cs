@@ -7,6 +7,7 @@ public class ConditionChangeAudio : Condition
 
     public override void Initialization(GoalController goalController)
     {
+        base.Initialization(goalController);
         _listenerAudioRecorder = goalController.GoalContext.ListenerAudioRecorder.AudioCassettsSystem;
         isComplited = false;
         SetSub();

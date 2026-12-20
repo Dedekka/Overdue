@@ -7,6 +7,7 @@ public class ConditionPickUp : Condition
 
     public override void Initialization(GoalController goalController)
     {
+        base.Initialization(goalController);
         _listenerInventory = goalController.GoalContext.ListenerInventory.InventorySlot;
         isComplited = false;
         SetSub();

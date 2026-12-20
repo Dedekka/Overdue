@@ -24,6 +24,7 @@ public abstract class SayEvent
 
     protected virtual void OnComplitedCondition(ConditionSayEvent condition)
     {
+
         condition.OnComplited -= OnComplitedCondition;
         Complited();
         //Debug.Log($"{this.GetType()}, CheckComplited:{CheckComplited()}");

@@ -12,12 +12,14 @@ public class TV : MonoBehaviour, ISloteble
     private CheckerTvCassette _operatingChecker;
     private CassetteObject _cassetteObject;
     private PlayerInventory _playerInventory;
+    private ControlGameAnalytics _controlGameAnalytics;
     public bool IsEmpty => _cassetteObject == null;
     public event Action<bool> OnStateInstallTv;
 
     [Inject]
-    public void Construct(TvManager tvManager, CheckerTvCassette operatingChecker, PlayerInventory playerInventory)
+    public void Construct(TvManager tvManager, ControlGameAnalytics controlGameAnalytics, CheckerTvCassette operatingChecker, PlayerInventory playerInventory)
     {
+        _controlGameAnalytics = controlGameAnalytics;
         _playerInventory = playerInventory;
         _tvManager = tvManager;
         _operatingChecker = operatingChecker;
@@ -61,6 +63,18 @@ public class TV : MonoBehaviour, ISloteble
         }
     }
 
+    public void OnLoadTv(CassetteObject tempcassette)
+    {
+        _tvSlot.gameObject.SetActive(false);
+        _cassetteObject = tempcassette;
+        tempcassette.OnPickUp += OnPickUp;
+    }
+
+    public int GetIdCassette()
+    {
+        return _cassetteObject== null ? -1: _cassetteObject.Id;
+    }
+
     private void Install()
     {
         IItemble tempItem = _playerInventory.Install(this);
@@ -70,6 +84,7 @@ public class TV : MonoBehaviour, ISloteble
             bool isNull = _tvSlot.Install(cassette, out _cassetteObject);
             SubPickUp(isNull);
             _tvSlot.gameObject.SetActive(isNull);
+            _controlGameAnalytics.VCREvent(cassette.Id);
         }
         else
         {

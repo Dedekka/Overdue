@@ -50,7 +50,7 @@ public class AudioUi //: IDisposable, IInitializable
 
     private void PlaySoundSelect()
     {
-        Debug.Log("PlaySoundSelect");
+        //Debug.Log("PlaySoundSelect");
         SoundTimer(_ui_Select);
         //if (Time.unscaledTime > _timeWait)
         //{

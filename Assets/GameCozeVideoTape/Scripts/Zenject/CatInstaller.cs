@@ -24,6 +24,9 @@ public class CatInstaller : MonoInstaller
         Container.Bind<CatSound>()
       .AsSingle();
 
+        Container.BindInterfacesAndSelfTo<ControlCat>()
+      .AsSingle();
+
 
 
     }

@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class CounterSlotCassette : IDisposable
 {
+    public int CountSuccessInstall => _countSuccessInstall;
+
     private ManagerRack _managerRack;
     private FinderFreeSlot _finderFreeSlot;
     private CounterRackSlot _counterRackSlot;
@@ -40,6 +42,14 @@ public class CounterSlotCassette : IDisposable
         OnUpdateCountSuccessInstall?.Invoke(_countSuccessInstall);
     }
 
+    public void OnChanheCountSuccessInstall()
+    {
+        CountingSuccessInstall(_managerRack.Racks);
+
+        // Срабатывает когда меняется количество верно поставленых кассет в стелажже
+        // нужно брать все стелажи и сумировать количество кассет с них
+    }
+
     private void OnFinderMaxCountSlot(int count)
     {
         //Debug.Log($"OnFinderMaxCountSlot: {count}");
@@ -48,13 +58,7 @@ public class CounterSlotCassette : IDisposable
         // Получаем максимально доступное количество слотов для заполнения
     }
 
-    private void OnChanheCountSuccessInstall()
-    {
-        CountingSuccessInstall(_managerRack.Racks);
-
-        // Срабатывает когда меняется количество верно поставленых кассет в стелажже
-        // нужно брать все стелажи и сумировать количество кассет с них
-    }
+  
 
     private void CountingSuccessInstall(List<Rack> racks)
     {

@@ -6,7 +6,6 @@ using Zenject;
 public class TvManager : IDisposable, IInitializable
 {
     private VideoControl _videoControl;
-    private TVCameraControl _tvCameraControl;
     private DialogSound _dialogSound;
     private CheckerTvCassette _operaChecker;
     private ControlGenreVideo _controlGenreVideo;
@@ -18,10 +17,9 @@ public class TvManager : IDisposable, IInitializable
 
     public event Action<bool> OnPlayEpisode;
 
-    public TvManager(VideoControl videoControl, TVCameraControl tvCameraControl, DialogSound dialogSound, CheckerTvCassette operaChecker, ControlGenreVideo controlGenreVideo, TvGanreSound tvGanreSound)//, DataOpera dataOpera)
+    public TvManager(VideoControl videoControl, DialogSound dialogSound, CheckerTvCassette operaChecker, ControlGenreVideo controlGenreVideo, TvGanreSound tvGanreSound)//, DataOpera dataOpera)
     {
         _videoControl = videoControl;
-        _tvCameraControl = tvCameraControl;
         _dialogSound = dialogSound;
         _operaChecker = operaChecker;
         _controlGenreVideo = controlGenreVideo;
@@ -70,7 +68,6 @@ public class TvManager : IDisposable, IInitializable
     private void OnEndEpisode()
     {
         _videoControl.ClearVideo();
-        _tvCameraControl.EndEpisode();
         OnPlayEpisode?.Invoke(false);
     }
 

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class SubGenreShelf : MonoBehaviour
@@ -7,6 +8,16 @@ public class SubGenreShelf : MonoBehaviour
     private Rack _rack;
     private int _subGenreindex;
 
+    public event Action<bool,bool> OnPickUp;
+
+    private void OnDisable()
+    {
+        for (int i = 0; i < _shelfSlot.Length; i++)
+        {
+            _shelfSlot[i].OnChangeInstallState -= ChangeInstallState;
+        }
+    }
+
     public void Initialization(Rack rack, int subGenreindex)
     {
         _subGenreindex = subGenreindex;
@@ -14,9 +25,17 @@ public class SubGenreShelf : MonoBehaviour
         Initialization();
     }
 
-    public bool CheckCorrectSlot(CassetteObject cassetteObject, int idSlot)
+    public void ClearSlot()
     {
-        return _rack.CheckCorrectSlot(idSlot, cassetteObject);
+        foreach (var slot in _shelfSlot)
+        {
+            slot.ClearSlot();
+        }
+    }
+
+    public void LoadSlot(bool _isCorrectInstall)
+    {
+        _rack.LoadSlot(_isCorrectInstall);
     }
 
     public bool CheckCorrectSlot(CassetteObject cassetteObject)
@@ -24,9 +43,10 @@ public class SubGenreShelf : MonoBehaviour
         return _rack.CheckCorrectSlot(_subGenreindex, cassetteObject);
     }
 
-    public virtual void Install(CassetteObject cassetteObject, bool installState)
+    public virtual void Install(bool installState,bool correctState)
     {
-        _rack.Install(cassetteObject, installState);
+        _rack.Install(installState);
+        OnPickUp?.Invoke(installState, correctState);
     }
 
     private void Initialization()
@@ -35,7 +55,18 @@ public class SubGenreShelf : MonoBehaviour
         for (int i = 0; i < _shelfSlot.Length; i++)
         {
             _shelfSlot[i].Initialization(this, idSlot);
+            SubChangeInstallState(_shelfSlot[i]);
             idSlot++;
         }
+    }
+
+    private void SubChangeInstallState(BazeSlot bazeSlot)
+    {
+        bazeSlot.OnChangeInstallState += ChangeInstallState;
+    }
+
+    private void ChangeInstallState(bool installState, bool correctState)
+    {
+        OnPickUp?.Invoke(installState, correctState);
     }
 }

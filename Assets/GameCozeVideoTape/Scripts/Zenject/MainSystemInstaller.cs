@@ -12,12 +12,29 @@ public class MainSystemInstaller : MonoInstaller
     [Header("Steam")]
     [SerializeField] private SteamManager _steamManager;
 
-
     public override void InstallBindings()
     {
         BindSettingsSound();
         BindControlLogic();
         BindSteam();
+        BindGameAnalytics();
+        BindSteamState();
+    }
+
+    private void BindSteamState()
+    {
+        Container.Bind<ControlSteamState>()
+             .AsSingle();
+    }
+
+    private void BindGameAnalytics()
+    {
+        Container.Bind<DataAnalyticsEvent>()
+           .FromResource(PathConst.DataAnalyticsEventAsset)
+           .AsSingle();
+
+        Container.BindInterfacesAndSelfTo<ControlGameAnalytics>()
+            .AsSingle();
     }
 
     private void BindSteam()

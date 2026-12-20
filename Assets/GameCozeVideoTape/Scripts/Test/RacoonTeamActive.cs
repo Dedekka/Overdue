@@ -13,7 +13,8 @@ public class RacoonTeamActive : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current.uKey.wasPressedThisFrame)
+        if (!Keyboard.current.altKey.isPressed) { return; }
+        if (Keyboard.current.digit2Key.wasPressedThisFrame)
         {
             MoveRacoon();
             ActiveRacoon();
@@ -26,7 +27,9 @@ public class RacoonTeamActive : MonoBehaviour
         {
             _racoons[i].gameObject.SetActive(true);
             _racoons[i].Play("Scene");
-            _racoons[i].transform.DOMoveZ(_distance, _time).Play();
+            _racoons[i].transform.DOMoveZ(_distance, _time)
+                .From(_startPos[i].position.z)
+                .Play();
         }
     }
 
@@ -34,8 +37,6 @@ public class RacoonTeamActive : MonoBehaviour
     {
         for (int i = 0; i < _racoons.Count; i++)
         {
-            //_racoons[i].gameObject.SetActive(false);
-            //_racoons[i].transform.DOKill();
             _racoons[i].transform.position = _startPos[i].position;
             _racoons[i].transform.forward = _startPos[i].forward;
         }

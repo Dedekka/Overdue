@@ -1,17 +1,22 @@
+using System;
 using UnityEngine;
 using Zenject;
 
 public class BazeSlot : MonoBehaviour, ISloteble
 {
+    public int IdInstallCassette => _cassetteObject.Id;
     public bool IsEmpty => _cassetteObject == null;
+    public int IdSlot => _idSlot;
     public bool IsCorrectInstall => _isCorrectInstall;
     [SerializeField] protected ContentSlot _slot;
     protected SubGenreShelf _subGenreShelf;
     protected PlayerInventory _playerInventory;
-    protected CassetteObject _cassetteObject;
+    [SerializeField] protected CassetteObject _cassetteObject;
     protected ShelfSlotSettings _settings;
     protected int _idSlot;
     protected bool _isCorrectInstall;
+
+    public event Action<bool, bool> OnChangeInstallState;
 
     [Inject]
     public void Construct(ShelfSlotSettings settings, PlayerInventory playerInventory)
@@ -41,8 +46,11 @@ public class BazeSlot : MonoBehaviour, ISloteble
     public void Load(CassetteObject cassetteObject)
     {
         _cassetteObject = cassetteObject;
-        SubPickUp(IsEmpty);
-        _slot.gameObject.SetActive(IsEmpty);
+        //Debug.Log($"BazeSlot, Load:{_cassetteObject.Id}");
+        SubPickUp(false);
+        _slot.gameObject.SetActive(false);
+        _isCorrectInstall = _subGenreShelf.CheckCorrectSlot(_cassetteObject);
+        _subGenreShelf.LoadSlot(_isCorrectInstall);
     }
 
     public void Initialization(SubGenreShelf subGenreShelf, int idSlot)
@@ -51,10 +59,11 @@ public class BazeSlot : MonoBehaviour, ISloteble
         _idSlot = idSlot;
     }
 
-    public bool TryGetIdCassette(out int id)
+    public void ClearSlot()
     {
-        id = IsEmpty ? -1 : _cassetteObject.Id;
-        return IsEmpty;
+        _slot.gameObject.SetActive(true);
+        _isCorrectInstall = false;
+        _cassetteObject = null;
     }
 
     protected virtual void CheckEmptySlot(CassetteObject currentCassette)
@@ -71,7 +80,7 @@ public class BazeSlot : MonoBehaviour, ISloteble
             _slot.SetSettings(_settings.EaseNothing, _settings.TimeNothing, StateInstal.Nothing);
             _isCorrectInstall = false;
         }
-        _subGenreShelf.Install(currentCassette, _isCorrectInstall);
+        _subGenreShelf.Install(_isCorrectInstall, true);
         IItemble tempItem = _playerInventory.Install(this);
 
         if (tempItem is CassetteObject cassette)
@@ -111,9 +120,9 @@ public class BazeSlot : MonoBehaviour, ISloteble
     private void OnPickUp(CassetteObject tempcassette)
     {
         tempcassette.OnPickUp -= OnPickUp;
+        OnChangeInstallState?.Invoke(_isCorrectInstall, false);
         _slot.gameObject.SetActive(true);
         _isCorrectInstall = false;
-        //_slot.ControlVisible(true);
         _cassetteObject = null;
     }
 }

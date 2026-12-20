@@ -62,20 +62,20 @@ public class VisibleCursorFeedBack : IDisposable, IInitializable
                 if (CurrentDevice == DeviceType.GamepadXbox) { return; }
                 tempDevice = DeviceType.GamepadXbox;
 
-                Debug.Log("Переключение на Xbox gamepad ");
+                //Debug.Log("Переключение на Xbox gamepad ");
                 /* Xbox gamepad */
             }
             else if (gamepad is DualShockGamepad)
             {
                 if (CurrentDevice == DeviceType.GamepadSony) { return; }
                 tempDevice = DeviceType.GamepadSony;
-                Debug.Log("Переключение на PlayStation gamepad ");
+                //Debug.Log("Переключение на PlayStation gamepad ");
                 /* PlayStation gamepad */
             }
             else if (CurrentDevice != DeviceType.Gamepad)
             {
                 tempDevice = DeviceType.Gamepad;
-                Debug.Log("Переключение на геймпад");
+                //Debug.Log("Переключение на геймпад");
             }
         }
         else if (device is Keyboard || device is Mouse)
@@ -83,7 +83,7 @@ public class VisibleCursorFeedBack : IDisposable, IInitializable
             if (CurrentDevice != DeviceType.KeyboardMouse)
             {
                 tempDevice = DeviceType.KeyboardMouse;
-                Debug.Log("Переключение на клавиатуру/мышь");
+                //Debug.Log("Переключение на клавиатуру/мышь");
             }
         }
 
@@ -103,13 +103,13 @@ public class VisibleCursorFeedBack : IDisposable, IInitializable
         //{
         if (CurrentDevice == DeviceType.KeyboardMouse)
         {
-            Debug.Log("CheckVisibleCursor, Переключение на клавиатуру/мышь");
+            //Debug.Log("CheckVisibleCursor, Переключение на клавиатуру/мышь");
             ControlVisible(CursorLockMode.None);
             //Cursor.lockState = CursorLockMode.None;
             return;
         }
         //}
-        Debug.Log("CheckVisibleCursor, Переключение на геймпад");
+        //Debug.Log("CheckVisibleCursor, Переключение на геймпад");
         ControlVisible(CursorLockMode.Locked);
         //Cursor.lockState = CursorLockMode.Locked;
     }
