@@ -11,6 +11,7 @@ public class CassetteObject : BazeInteracteble, IItemble
     public Rigidbody Rigidbody => _rigidbody;
     public Collider Collider => _stateItem.Collider;
     public ItemSettings ItemSettings => _itemSettings;
+    public CassetteEffects CassetteEffects => _cassetteEffects;
 
     public Transform _body { get => transform; }
 
@@ -25,7 +26,7 @@ public class CassetteObject : BazeInteracteble, IItemble
 
     private CassetteEffects _cassetteEffects;
 
-    public event Action<CassetteObject> OnPickUp;
+    public Action<CassetteObject> OnPickUp;
     public event Action OnDrop;
     public event Action OnEndInstall;
 

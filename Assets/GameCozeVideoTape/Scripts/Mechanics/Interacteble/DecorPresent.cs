@@ -43,6 +43,11 @@ public class DecorPresent : MonoBehaviour
         }
     }
 
+    public void OnLoad()
+    {
+        _decorSlot.ActiveSlot();
+    }
+
     private void OnInteract()
     {
         Debug.Log($"DecorPresent:{gameObject.name}, idItem:{IdItem}, OnInteract");

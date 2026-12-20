@@ -7,6 +7,7 @@ public class ConditionTv : Condition
     
     public override void Initialization(GoalController goalController)
     {
+        base.Initialization(goalController);
         _listenerTv = goalController.GoalContext.ListenerTv.OperaChecker;
         isComplited = false;
         SetSub(); 

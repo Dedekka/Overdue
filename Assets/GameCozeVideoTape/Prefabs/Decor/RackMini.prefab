@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 7969632814390943141}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &63719621091697318
 GameObject:
   m_ObjectHideFlags: 0
@@ -58,12 +59,12 @@ GameObject:
   - component: {fileID: 6051441401622425775}
   - component: {fileID: 1472987581383940795}
   m_Layer: 0
-  m_Name: Cover # 26
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &5880263863752967805
 Transform:
   m_ObjectHideFlags: 0
@@ -182,6 +183,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 4098336254978740039}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &249103005630046325
 GameObject:
   m_ObjectHideFlags: 0
@@ -194,12 +196,12 @@ GameObject:
   - component: {fileID: 8687871205040168891}
   - component: {fileID: 3127680459633899235}
   m_Layer: 0
-  m_Name: Cover # 16
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8502544101553410201
 Transform:
   m_ObjectHideFlags: 0
@@ -828,6 +830,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &415760012257826225
 GameObject:
   m_ObjectHideFlags: 0
@@ -1203,6 +1206,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &700111688246634795
 GameObject:
   m_ObjectHideFlags: 0
@@ -1215,7 +1219,7 @@ GameObject:
   - component: {fileID: 473391382715883644}
   - component: {fileID: 7935818995019681831}
   m_Layer: 0
-  m_Name: Cover # 10
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1668,6 +1672,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &815234212822004466
 GameObject:
   m_ObjectHideFlags: 0
@@ -1714,6 +1719,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 6470691875756038669}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &852728276531159364
 GameObject:
   m_ObjectHideFlags: 0
@@ -2270,6 +2276,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &1058481055710279045
 GameObject:
   m_ObjectHideFlags: 0
@@ -2282,7 +2289,7 @@ GameObject:
   - component: {fileID: 7028947472142838933}
   - component: {fileID: 2480865163173797768}
   m_Layer: 0
-  m_Name: Cover # 12
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2372,7 +2379,7 @@ GameObject:
   - component: {fileID: 6206607273940343026}
   - component: {fileID: 8093020109892030205}
   m_Layer: 0
-  m_Name: Cover # 11
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2496,6 +2503,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 2010139874109641404}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &1392986252156071975
 GameObject:
   m_ObjectHideFlags: 0
@@ -2542,6 +2550,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 7942115911979002436}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &1425307176605254595
 GameObject:
   m_ObjectHideFlags: 0
@@ -2588,6 +2597,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 5035506724850389193}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &1559394595980630737
 GameObject:
   m_ObjectHideFlags: 0
@@ -2963,6 +2973,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &1664704675867487080
 GameObject:
   m_ObjectHideFlags: 0
@@ -3338,6 +3349,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &1688948619205909477
 GameObject:
   m_ObjectHideFlags: 0
@@ -3713,6 +3725,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &1703797348341184756
 GameObject:
   m_ObjectHideFlags: 0
@@ -3725,7 +3738,7 @@ GameObject:
   - component: {fileID: 5214154520174121806}
   - component: {fileID: 4480520587640243136}
   m_Layer: 0
-  m_Name: Cover # 8
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3849,6 +3862,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 8387385328889989640}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &1821574201052111638
 GameObject:
   m_ObjectHideFlags: 0
@@ -3861,12 +3875,12 @@ GameObject:
   - component: {fileID: 3093735431409042211}
   - component: {fileID: 8359128139370259807}
   m_Layer: 0
-  m_Name: Cover # 22
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &11213614405714215
 Transform:
   m_ObjectHideFlags: 0
@@ -3985,6 +3999,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 7011581683060240098}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &2082551067382523969
 GameObject:
   m_ObjectHideFlags: 0
@@ -4360,6 +4375,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &2084508199382817600
 GameObject:
   m_ObjectHideFlags: 0
@@ -4735,6 +4751,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &2120025514704266271
 GameObject:
   m_ObjectHideFlags: 0
@@ -4781,6 +4798,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 8935761795502857559}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &2193578179791357998
 GameObject:
   m_ObjectHideFlags: 0
@@ -4827,6 +4845,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 3831515987214416110}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &2256975219587421244
 GameObject:
   m_ObjectHideFlags: 0
@@ -5054,6 +5073,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 8637737539771599316}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &2300020408435027206
 GameObject:
   m_ObjectHideFlags: 0
@@ -5429,6 +5449,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &2399312666315178022
 GameObject:
   m_ObjectHideFlags: 0
@@ -5441,12 +5462,12 @@ GameObject:
   - component: {fileID: 539773015322363531}
   - component: {fileID: 7999825675417750778}
   m_Layer: 0
-  m_Name: Cover # 27
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8102334115776376580
 Transform:
   m_ObjectHideFlags: 0
@@ -5531,12 +5552,12 @@ GameObject:
   - component: {fileID: 1431201519604597201}
   - component: {fileID: 887140478825157044}
   m_Layer: 0
-  m_Name: Cover # 20
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &342626557207828067
 Transform:
   m_ObjectHideFlags: 0
@@ -5984,6 +6005,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &2888401148082770156
 GameObject:
   m_ObjectHideFlags: 0
@@ -6105,6 +6127,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 4299241405273104509}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &3024837301468859364
 GameObject:
   m_ObjectHideFlags: 0
@@ -6555,6 +6578,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &3242384909702678420
 GameObject:
   m_ObjectHideFlags: 0
@@ -6567,7 +6591,7 @@ GameObject:
   - component: {fileID: 2523124389209757008}
   - component: {fileID: 3823287299942104685}
   m_Layer: 0
-  m_Name: Cover # 5
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6657,7 +6681,7 @@ GameObject:
   - component: {fileID: 1550002264147817982}
   - component: {fileID: 7917386412183194790}
   m_Layer: 0
-  m_Name: Cover # 2
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6781,6 +6805,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 8310459344174865323}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &3677233082788329538
 GameObject:
   m_ObjectHideFlags: 0
@@ -7156,6 +7181,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &3816208449384380049
 GameObject:
   m_ObjectHideFlags: 0
@@ -7531,6 +7557,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &3918014089093043177
 GameObject:
   m_ObjectHideFlags: 0
@@ -7577,6 +7604,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 7703781535033601475}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &3962209809294961166
 GameObject:
   m_ObjectHideFlags: 0
@@ -7623,6 +7651,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 1319450361560185172}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &4024444225098693060
 GameObject:
   m_ObjectHideFlags: 0
@@ -7669,6 +7698,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 4406016132527389119}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &4320520743480361183
 GameObject:
   m_ObjectHideFlags: 0
@@ -7715,6 +7745,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 5883165515026984687}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &4461662369518671557
 GameObject:
   m_ObjectHideFlags: 0
@@ -8090,6 +8121,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &4486873278836059851
 GameObject:
   m_ObjectHideFlags: 0
@@ -8185,12 +8217,12 @@ GameObject:
   - component: {fileID: 7832263676184908435}
   - component: {fileID: 3220851968911975258}
   m_Layer: 0
-  m_Name: Cover # 29
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8157282007025553278
 Transform:
   m_ObjectHideFlags: 0
@@ -8275,12 +8307,12 @@ GameObject:
   - component: {fileID: 5826144740932332857}
   - component: {fileID: 5853569079328175300}
   m_Layer: 0
-  m_Name: Cover # 23
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1907514179186904071
 Transform:
   m_ObjectHideFlags: 0
@@ -8728,6 +8760,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &4787685254899191887
 GameObject:
   m_ObjectHideFlags: 0
@@ -8774,6 +8807,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 8489097367082166410}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &4794409909802610866
 GameObject:
   m_ObjectHideFlags: 0
@@ -8820,6 +8854,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 3489344890955320195}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &4899729403863570589
 GameObject:
   m_ObjectHideFlags: 0
@@ -8866,6 +8901,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 365962847194237935}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &4910494787467023138
 GameObject:
   m_ObjectHideFlags: 0
@@ -8878,12 +8914,12 @@ GameObject:
   - component: {fileID: 6686084023954922822}
   - component: {fileID: 2743527625962087096}
   m_Layer: 0
-  m_Name: Cover # 21
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &8417246668858281440
 Transform:
   m_ObjectHideFlags: 0
@@ -9002,6 +9038,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 4045046191393662390}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &5110608281008370774
 GameObject:
   m_ObjectHideFlags: 0
@@ -9416,6 +9453,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &5245407796121247153
 GameObject:
   m_ObjectHideFlags: 0
@@ -9462,6 +9500,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 6261108763306864854}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &5290906105005372743
 GameObject:
   m_ObjectHideFlags: 0
@@ -9508,6 +9547,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 1258143837130366757}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &5305150548744765662
 GameObject:
   m_ObjectHideFlags: 0
@@ -9520,7 +9560,7 @@ GameObject:
   - component: {fileID: 6484589283089348617}
   - component: {fileID: 1421280597694420516}
   m_Layer: 0
-  m_Name: Cover # 0
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9643,12 +9683,12 @@ GameObject:
   - component: {fileID: 7960982148886591111}
   - component: {fileID: 8705596094322184428}
   m_Layer: 0
-  m_Name: Cover # 28
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1510802094833764408
 Transform:
   m_ObjectHideFlags: 0
@@ -9767,7 +9807,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5500102508052094590}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dd367560edcd52747a76bd2c30bfc81a, type: 3}
   m_Name: 
@@ -9778,6 +9818,7 @@ MonoBehaviour:
     SubGenreShelfs: {fileID: 8511485948797303744}
   - SubGenreindex: 2
     SubGenreShelfs: {fileID: 3333539063546907162}
+  _countSuccessInstall: 0
 --- !u!114 &8504700086803394494
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9785,7 +9826,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5500102508052094590}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 97f6201b19c772a418f33f2349e7cd41, type: 3}
   m_Name: 
@@ -9801,7 +9842,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5500102508052094590}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 694c5762bec7008479bad06cd990052f, type: 3}
   m_Name: 
@@ -9831,12 +9872,12 @@ GameObject:
   - component: {fileID: 2998116125038906360}
   - component: {fileID: 797553070863107604}
   m_Layer: 0
-  m_Name: Cover # 19
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3707451654754877596
 Transform:
   m_ObjectHideFlags: 0
@@ -9921,7 +9962,7 @@ GameObject:
   - component: {fileID: 5148723818578040590}
   - component: {fileID: 2813914884772088304}
   m_Layer: 0
-  m_Name: Cover # 7
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10011,7 +10052,7 @@ GameObject:
   - component: {fileID: 5757963270474916725}
   - component: {fileID: 7722108372919136320}
   m_Layer: 0
-  m_Name: Cover # 14
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10464,6 +10505,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &5760957767952631984
 GameObject:
   m_ObjectHideFlags: 0
@@ -10510,6 +10552,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 6605020586948754836}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &5875494320594383743
 GameObject:
   m_ObjectHideFlags: 0
@@ -10885,6 +10928,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &6245637929305798978
 GameObject:
   m_ObjectHideFlags: 0
@@ -11260,6 +11304,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &6301321682139793220
 GameObject:
   m_ObjectHideFlags: 0
@@ -11272,7 +11317,7 @@ GameObject:
   - component: {fileID: 412678717260796943}
   - component: {fileID: 4053388019671592364}
   m_Layer: 0
-  m_Name: Cover # 6
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11725,6 +11770,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &6387862519645963188
 GameObject:
   m_ObjectHideFlags: 0
@@ -11737,12 +11783,12 @@ GameObject:
   - component: {fileID: 5893723168793237072}
   - component: {fileID: 6241989921181392276}
   m_Layer: 0
-  m_Name: Cover # 15
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4400136556962984752
 Transform:
   m_ObjectHideFlags: 0
@@ -11827,7 +11873,7 @@ GameObject:
   - component: {fileID: 1579321457748152233}
   - component: {fileID: 484410119574302552}
   m_Layer: 0
-  m_Name: Cover # 4
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11917,12 +11963,12 @@ GameObject:
   - component: {fileID: 1405048265024824106}
   - component: {fileID: 5417493957574708170}
   m_Layer: 0
-  m_Name: Cover # 18
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &312096017145955177
 Transform:
   m_ObjectHideFlags: 0
@@ -12370,6 +12416,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &6878088971845341026
 GameObject:
   m_ObjectHideFlags: 0
@@ -12416,6 +12463,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 6755371995069230826}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &7025903861905967338
 GameObject:
   m_ObjectHideFlags: 0
@@ -12791,6 +12839,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &7319550628101635121
 GameObject:
   m_ObjectHideFlags: 0
@@ -12837,6 +12886,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 4213499095099092011}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &7340824001705148983
 GameObject:
   m_ObjectHideFlags: 0
@@ -13212,6 +13262,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &7392617426833042007
 GameObject:
   m_ObjectHideFlags: 0
@@ -13587,6 +13638,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &7405004555784772663
 GameObject:
   m_ObjectHideFlags: 0
@@ -13962,6 +14014,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &7465634462023577845
 GameObject:
   m_ObjectHideFlags: 0
@@ -13974,7 +14027,7 @@ GameObject:
   - component: {fileID: 6745022812642648604}
   - component: {fileID: 7893143696740613430}
   m_Layer: 0
-  m_Name: Cover # 3
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14064,7 +14117,7 @@ GameObject:
   - component: {fileID: 7414859605546082748}
   - component: {fileID: 8803820644960234906}
   m_Layer: 0
-  m_Name: Cover # 1
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14188,6 +14241,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 6139063339872613019}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &7777432260379581227
 GameObject:
   m_ObjectHideFlags: 0
@@ -14234,6 +14288,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 4705223347938675608}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &7903943373828766709
 GameObject:
   m_ObjectHideFlags: 0
@@ -14246,12 +14301,12 @@ GameObject:
   - component: {fileID: 1203073042557452158}
   - component: {fileID: 5703126530600543697}
   m_Layer: 0
-  m_Name: Cover # 24
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1198095287700725076
 Transform:
   m_ObjectHideFlags: 0
@@ -14699,6 +14754,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &7962690434397486230
 GameObject:
   m_ObjectHideFlags: 0
@@ -14745,6 +14801,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 5752663820521761347}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &8256050708091405347
 GameObject:
   m_ObjectHideFlags: 0
@@ -15120,6 +15177,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &8395223358709277515
 GameObject:
   m_ObjectHideFlags: 0
@@ -15166,6 +15224,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShelfSlot
   _slot: {fileID: 5397332940872113523}
+  _cassetteObject: {fileID: 0}
 --- !u!1 &8420237832615950232
 GameObject:
   m_ObjectHideFlags: 0
@@ -15178,12 +15237,12 @@ GameObject:
   - component: {fileID: 1726384936025825442}
   - component: {fileID: 1334466266406423590}
   m_Layer: 0
-  m_Name: Cover # 25
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3043363090403109280
 Transform:
   m_ObjectHideFlags: 0
@@ -15631,6 +15690,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &8703020905822980242
 GameObject:
   m_ObjectHideFlags: 0
@@ -15643,7 +15703,7 @@ GameObject:
   - component: {fileID: 1952673265004934676}
   - component: {fileID: 4285808788674488197}
   m_Layer: 0
-  m_Name: Cover # 9
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15733,12 +15793,12 @@ GameObject:
   - component: {fileID: 4386553423557261848}
   - component: {fileID: 1147735329026730884}
   m_Layer: 0
-  m_Name: Cover # 17
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6078605145817411818
 Transform:
   m_ObjectHideFlags: 0
@@ -16186,6 +16246,7 @@ MonoBehaviour:
     IdSubGenre: 0
     Material: 
     MaterialIndex: 0
+    StikerIndex: 0
 --- !u!1 &9014668864177213987
 GameObject:
   m_ObjectHideFlags: 0
@@ -16198,7 +16259,7 @@ GameObject:
   - component: {fileID: 3671116191304286030}
   - component: {fileID: 2163442225730237405}
   m_Layer: 0
-  m_Name: Cover # 13
+  m_Name: Cover
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16341,7 +16402,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 5ed43b3613298f84783e53606fa63468, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 6aec8a508e352f643828676172753c4d, type: 2}
     - target: {fileID: 919132149155446097, guid: 5ed43b3613298f84783e53606fa63468, type: 3}
@@ -16432,7 +16493,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: cb856681ee725bb4c80f036d6829098f, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 8593d783fa030884481ffee6f22c1f6f, type: 2}
     - target: {fileID: 919132149155446097, guid: cb856681ee725bb4c80f036d6829098f, type: 3}
@@ -16592,7 +16653,7 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 18f2a12857008124a91942cedb5d14a8, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: f2ebcdc3e07da4c49964a1b35875c346, type: 2}
     - target: {fileID: 919132149155446097, guid: 18f2a12857008124a91942cedb5d14a8, type: 3}
@@ -16708,27 +16769,27 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: -6631935490208308249, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: c85d1f704378fc641a358173d20d7d4b, type: 2}
     - target: {fileID: -6631935490208308249, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
+      propertyPath: m_Materials.Array.data[1]
       value: 
       objectReference: {fileID: 2100000, guid: 0f4f5193c8098ed488c14f702344159b, type: 2}
     - target: {fileID: -6345218096006791920, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: c85d1f704378fc641a358173d20d7d4b, type: 2}
     - target: {fileID: -6345218096006791920, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
+      propertyPath: m_Materials.Array.data[1]
       value: 
       objectReference: {fileID: 2100000, guid: 0f4f5193c8098ed488c14f702344159b, type: 2}
     - target: {fileID: -6132900022207557042, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: c85d1f704378fc641a358173d20d7d4b, type: 2}
     - target: {fileID: -6132900022207557042, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
+      propertyPath: m_Materials.Array.data[1]
       value: 
       objectReference: {fileID: 2100000, guid: 0f4f5193c8098ed488c14f702344159b, type: 2}
     - target: {fileID: -5466112141633774538, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
@@ -16736,11 +16797,11 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: -4833305991531514895, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: c85d1f704378fc641a358173d20d7d4b, type: 2}
     - target: {fileID: -4833305991531514895, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
+      propertyPath: m_Materials.Array.data[1]
       value: 
       objectReference: {fileID: 2100000, guid: 0f4f5193c8098ed488c14f702344159b, type: 2}
     - target: {fileID: -1539144478418718835, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
@@ -16748,11 +16809,11 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: -1258689144525578266, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: c85d1f704378fc641a358173d20d7d4b, type: 2}
     - target: {fileID: -1258689144525578266, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
+      propertyPath: m_Materials.Array.data[1]
       value: 
       objectReference: {fileID: 2100000, guid: 0f4f5193c8098ed488c14f702344159b, type: 2}
     - target: {fileID: -1177635935972304608, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
@@ -16760,7 +16821,7 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: -1120989108687609925, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: c85d1f704378fc641a358173d20d7d4b, type: 2}
     - target: {fileID: -797888424539252224, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
@@ -16772,19 +16833,19 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 566860969287147491, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: c85d1f704378fc641a358173d20d7d4b, type: 2}
     - target: {fileID: 566860969287147491, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
+      propertyPath: m_Materials.Array.data[1]
       value: 
       objectReference: {fileID: 2100000, guid: 0f4f5193c8098ed488c14f702344159b, type: 2}
     - target: {fileID: 719124130849071988, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: c85d1f704378fc641a358173d20d7d4b, type: 2}
     - target: {fileID: 719124130849071988, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
+      propertyPath: m_Materials.Array.data[1]
       value: 
       objectReference: {fileID: 2100000, guid: 0f4f5193c8098ed488c14f702344159b, type: 2}
     - target: {fileID: 828314137121420610, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
@@ -16804,31 +16865,31 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 1123489251276425882, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: c85d1f704378fc641a358173d20d7d4b, type: 2}
     - target: {fileID: 1123489251276425882, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
+      propertyPath: m_Materials.Array.data[1]
       value: 
       objectReference: {fileID: 2100000, guid: 0f4f5193c8098ed488c14f702344159b, type: 2}
     - target: {fileID: 1391724132148829795, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: c85d1f704378fc641a358173d20d7d4b, type: 2}
     - target: {fileID: 1391724132148829795, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
+      propertyPath: m_Materials.Array.data[1]
       value: 
       objectReference: {fileID: 2100000, guid: 0f4f5193c8098ed488c14f702344159b, type: 2}
     - target: {fileID: 2661215666156734702, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: aec250360523e7b4996e7bfdc21c502e, type: 2}
     - target: {fileID: 2771104482022425534, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: c85d1f704378fc641a358173d20d7d4b, type: 2}
     - target: {fileID: 2771104482022425534, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
+      propertyPath: m_Materials.Array.data[1]
       value: 
       objectReference: {fileID: 2100000, guid: 0f4f5193c8098ed488c14f702344159b, type: 2}
     - target: {fileID: 3097204884904657182, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
@@ -16852,11 +16913,11 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 6516737708597445920, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: c85d1f704378fc641a358173d20d7d4b, type: 2}
     - target: {fileID: 6516737708597445920, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
+      propertyPath: m_Materials.Array.data[1]
       value: 
       objectReference: {fileID: 2100000, guid: 0f4f5193c8098ed488c14f702344159b, type: 2}
     - target: {fileID: 6611879338101023818, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
@@ -16864,11 +16925,11 @@ PrefabInstance:
       value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8352202468271087230, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: c85d1f704378fc641a358173d20d7d4b, type: 2}
     - target: {fileID: 8352202468271087230, guid: 28ef413e0a2da71469180716c7152b21, type: 3}
-      propertyPath: 'm_Materials.Array.data[1]'
+      propertyPath: m_Materials.Array.data[1]
       value: 
       objectReference: {fileID: 2100000, guid: 0f4f5193c8098ed488c14f702344159b, type: 2}
     m_RemovedComponents: []
@@ -16990,7 +17051,7 @@ PrefabInstance:
       value: -180
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 9ade0cdf4ed7cce4ba9f9c1af3bc135c, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: b44d18b2772e6cc44a8323c32becc39d, type: 2}
     - target: {fileID: 919132149155446097, guid: 9ade0cdf4ed7cce4ba9f9c1af3bc135c, type: 3}
@@ -17101,7 +17162,7 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7511558181221131132, guid: 5ed43b3613298f84783e53606fa63468, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
+      propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 6aec8a508e352f643828676172753c4d, type: 2}
     - target: {fileID: 919132149155446097, guid: 5ed43b3613298f84783e53606fa63468, type: 3}

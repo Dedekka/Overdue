@@ -50,7 +50,7 @@ public class SubGenreAchievement : IDisposable
         {
             _controlSubGenreAchievement.SetFullSubGenre(rack.Genre, dataShelf.SubGenreindex);
         }
-        Debug.Log($"Rack, Genre:{rack.Genre}, SubGenre:{dataShelf.SubGenreindex},tempCountSlot:{tempCountSlot}, NEED:{dataShelf.SubGenreShelfs.ShelfSlot.Length}");
+        //Debug.Log($"Rack, Genre:{rack.Genre}, SubGenre:{dataShelf.SubGenreindex},tempCountSlot:{tempCountSlot}, NEED:{dataShelf.SubGenreShelfs.ShelfSlot.Length}");
 
     }
 

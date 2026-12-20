@@ -51,6 +51,7 @@ Transform:
   - {fileID: 3212240330979816391}
   - {fileID: 5177934591982722458}
   - {fileID: 3868441955253860976}
+  - {fileID: 5468834047878940518}
   m_Father: {fileID: 5469793838121500178}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7044845725981146782
@@ -88,6 +89,7 @@ MonoBehaviour:
   - {fileID: 8400273270181811236}
   - {fileID: 5218962440454769055}
   - {fileID: 4305769675602872388}
+  - {fileID: 7161202369035470755}
   _installerPrefabs: []
   _autoRun: 1
   OnPreInstall:
@@ -218,7 +220,6 @@ MonoBehaviour:
   _slotMaterial: {fileID: 2100000, guid: 840e2dd2dd27f564b87d12a2760eb365, type: 2}
   _maxRack: 64
   _maxCassette: 300
-  _tvCamera: {fileID: 0}
   _tv: {fileID: 0}
   _packageSystem: {fileID: 0}
   _prefabPresent: {fileID: 3761425653305267592, guid: af8470ce3165af0498b182943eafcc24, type: 3}
@@ -279,6 +280,8 @@ MonoBehaviour:
     SoundUi: 0
   - Selectable: {fileID: 0}
     SoundUi: 0
+  - Selectable: {fileID: 0}
+    SoundUi: 1
   - Selectable: {fileID: 0}
     SoundUi: 1
   - Selectable: {fileID: 0}
@@ -411,8 +414,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueInstaller
   _viewDialog: {fileID: 0}
-  _timeWaitChar: 0.03
-  _timeWaitLine: 2.5
+  _timeWaitChar: 0.015
+  _timeWaitLine: 3.5
 --- !u!1 &4485493663572995381
 GameObject:
   m_ObjectHideFlags: 0
@@ -951,6 +954,50 @@ MonoBehaviour:
   _phoneHand: {fileID: 0}
   _phoneBody: {fileID: 0}
   _slot_Phone: {fileID: 0}
+--- !u!1 &7330795218577822345
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5468834047878940518}
+  - component: {fileID: 7161202369035470755}
+  m_Layer: 0
+  m_Name: DebugInstaller
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5468834047878940518
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7330795218577822345}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 53495480388798514}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7161202369035470755
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7330795218577822345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7d8b5356a2af654a992d4572d0df057, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DebugInstaller
 --- !u!1 &8068467903162985689
 GameObject:
   m_ObjectHideFlags: 0
@@ -1000,8 +1047,17 @@ MonoBehaviour:
   _sliderVoice: {fileID: 0}
   _sliderMusic: {fileID: 0}
   _sliderSensitivity: {fileID: 0}
+  _autoSave: {fileID: 0}
+  _autoSaveString: {fileID: 0}
   _buttonLanguageR: {fileID: 0}
   _buttonLanguageL: {fileID: 0}
+  _closeObject:
+  - {fileID: 0}
+  - {fileID: 0}
+  _settigsPanel:
+    IdPage: 4
+    NextPage: {fileID: 0}
+    LastPage: {fileID: 0}
   _pageButtons:
   - IdPage: 0
     NextPage: {fileID: 0}
@@ -1010,6 +1066,9 @@ MonoBehaviour:
     NextPage: {fileID: 0}
     LastPage: {fileID: 0}
   - IdPage: 2
+    NextPage: {fileID: 0}
+    LastPage: {fileID: 0}
+  - IdPage: 3
     NextPage: {fileID: 0}
     LastPage: {fileID: 0}
 --- !u!1 &8223330750382343642
@@ -1126,10 +1185,14 @@ MonoBehaviour:
   - CutsceneName: InstallRecorderCat
     IDCutscene: 2
     CutsceneObject: {fileID: 0}
-  - CutsceneName: End
+  - CutsceneName: PreEnd
     IDCutscene: 3
     CutsceneObject: {fileID: 0}
+  - CutsceneName: End
+    IDCutscene: 4
+    CutsceneObject: {fileID: 0}
   _blackScreen: {fileID: 0}
+  _triggerCutscene: {fileID: 0}
 --- !u!1 &8276730092316044430
 GameObject:
   m_ObjectHideFlags: 0
@@ -1190,9 +1253,6 @@ MonoBehaviour:
   - IdPage: 4
     NextPage: {fileID: 0}
     LastPage: {fileID: 0}
-  - IdPage: 5
-    NextPage: {fileID: 0}
-    LastPage: {fileID: 0}
 --- !u!1 &8282040479229805756
 GameObject:
   m_ObjectHideFlags: 0
@@ -1239,9 +1299,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GamepadInstaller
   _gamePadUiSettings: {fileID: 11400000, guid: 9182b0272f45412469cd19d128d69bfc, type: 2}
   _selectedPanel:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
+  - IdPage: 0
+    NextPage: {fileID: 0}
+  - IdPage: 1
+    NextPage: {fileID: 0}
+  - IdPage: 2
+    NextPage: {fileID: 0}
+  - IdPage: 4
+    NextPage: {fileID: 0}
   _gamepadButtonData:
   - ImageButton:
     - {fileID: 0}

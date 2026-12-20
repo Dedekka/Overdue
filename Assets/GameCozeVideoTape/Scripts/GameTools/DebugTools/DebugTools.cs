@@ -8,8 +8,6 @@ public class DebugTools : MonoBehaviour
 {
     [SerializeField] private GameObject _debugPanel;
     [SerializeField] private Button _okButton;
-
-    //[SerializeField] private TextMeshProUGUI _text;
     [SerializeField] private TMP_InputField _inputField;
     private CounterSlotCassette _counterSlotCassette;
 
@@ -25,7 +23,6 @@ public class DebugTools : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-   
     private void Update()
     {
         if (Keyboard.current.tKey.wasPressedThisFrame)

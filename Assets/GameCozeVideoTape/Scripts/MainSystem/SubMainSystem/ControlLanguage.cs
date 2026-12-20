@@ -12,12 +12,10 @@ public class ControlLanguage : IInitializable, IDisposable
     private Button _buttonLanguageR;
     private Button _buttonLanguageL;
     private ControlSettings _controlSettings;
-    //private TMP_Dropdown _dropDownLanguage;
     public event Action OnChangeLanguage;
 
     public ControlLanguage(ControlSettings controlSettings, Button buttonLanguageR, Button buttonLanguageL)
     {
-        //_dropDownLanguage = dropDownLanguage;
         _buttonLanguageR = buttonLanguageR;
         _buttonLanguageL = buttonLanguageL;
         _controlSettings = controlSettings;

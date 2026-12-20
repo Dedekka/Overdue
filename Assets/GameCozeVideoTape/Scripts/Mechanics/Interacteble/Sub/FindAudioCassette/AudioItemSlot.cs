@@ -39,10 +39,16 @@ public class AudioItemSlot : AudioItem
         base.Initialization();
     }
 
+    protected override void Disable()
+    {
+        _currentSequence?.Kill();
+    }
+
     protected override void OnInteract()
     {
         _audioCassettsSystem.SetMusic(this);
     }
+
 
     private void SetStartState()
     {

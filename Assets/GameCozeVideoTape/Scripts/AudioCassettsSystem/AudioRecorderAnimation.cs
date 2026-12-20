@@ -15,10 +15,10 @@ public class AudioRecorderAnimation //: IInitializable
 
     Vector3 CoverPlateOpen;
     Vector3 CoverPlateCloset;
-    Vector3 tempState;
+    private float tempState;
 
-    Vector3 StatePause;
-    Vector3 StatePlay;
+    private float StatePause;
+    private float StatePlay;
 
     public AudioRecorderAnimation(Transform buttonPlay, Transform coverPlate, ParticleSystem musicPlayngParticle, SettingsLookItem settingsLookItem)
     {
@@ -32,8 +32,8 @@ public class AudioRecorderAnimation //: IInitializable
 
         CoverPlateCloset = settingsLookItem.CoverPlateCloset;
         CoverPlateOpen = settingsLookItem.CoverPlateOpen;
-        StatePause = Vector3.zero;
-        StatePlay = settingsLookItem.StatePlay;
+        StatePause = settingsLookItem.StatePlay.x;
+        StatePlay = settingsLookItem.StatePlay.y;
     }
 
     public void SetAudioCassette()
@@ -45,7 +45,7 @@ public class AudioRecorderAnimation //: IInitializable
     public void ChangeStateButtonPlay(bool isButtonPlayState)
     {
         tempState = isButtonPlayState ? StatePlay : StatePause;
-        _buttonPlay.DOLocalMoveY(tempState.y, _timeButtonPlay).Play();
+        _buttonPlay.DOLocalMoveY(tempState, _timeButtonPlay).Play();
         MusicPlayng(isButtonPlayState);
     }
 
@@ -56,6 +56,7 @@ public class AudioRecorderAnimation //: IInitializable
         _changeStateCoverPlate = DOTween.Sequence();
         _changeStateCoverPlate.Append(_coverPlate.DOLocalRotate(CoverPlateOpen, _timeCoverPlate));
         _changeStateCoverPlate.Append(_coverPlate.DOLocalRotate(CoverPlateCloset, _timeCoverPlate).SetDelay(_delayOpen));
+        _changeStateCoverPlate.SetLink(_coverPlate.gameObject);
         _changeStateCoverPlate.Play();
     }
 

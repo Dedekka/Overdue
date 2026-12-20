@@ -30,16 +30,6 @@ namespace SaveLoadSystem
 
         public SaveLoadData GetSaveLoadData()
         {
-            CassetteItem tempCassette;
-            for (int i = 0; i < Items.Count; i++)
-            {
-                if (Items[i].Id == 53)
-                {
-                    tempCassette = Items[i];
-                    Debug.Log($"SaveCassette_Id: {tempCassette.Id},Position:{tempCassette.Position.Y} ,Rotation: {tempCassette.Rotation.X} ");
-                }
-            }
-
             return new CassetteSaveLoadData(ComponentSaveId, Items, HandItems);
         }
 
@@ -74,6 +64,7 @@ namespace SaveLoadSystem
         [field: SerializeField] public bool IsCollider { get; set; }
         [field: SerializeField] public bool IsKinematic { get; set; }
         [field: SerializeField] public bool UseGravity { get; set; }
+        [field: SerializeField] public int StateInstal { get; set; }
         //[field: SerializeField] public Transform Parent { get; set; }
     }
 

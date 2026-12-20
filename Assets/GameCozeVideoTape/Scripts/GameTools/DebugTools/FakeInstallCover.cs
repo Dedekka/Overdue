@@ -25,10 +25,17 @@ public class FakeInstallCover : MonoBehaviour
         _renderers = _poolCover.GetComponentsInChildren<Renderer>(true);
     }
 
+    [ContextMenu("DeActiveCover")]
+    public void DeActiveCover()
+    {
+        ControlActiveCasset(true);
+        _poolCover.gameObject.SetActive(false);
+    }
+
     [ContextMenu("ActiveCover")]
     public void ActiveCover()
     {
-        OffCasset();
+        ControlActiveCasset(false);
         _poolCover.gameObject.SetActive(true);
         List<int> materialIndex = new List<int>();
         materialIndex = _dataCassets.GetMaterialIndex();
@@ -46,7 +53,7 @@ public class FakeInstallCover : MonoBehaviour
         }
     }
 
-    private void ChangeMaterial(Renderer renderer,int MaterialIndex)
+    private void ChangeMaterial(Renderer renderer, int MaterialIndex)
     {
         //Renderer renderer = tempCassette.GetComponent<Renderer>();
         MaterialPropertyBlock _propertyBlock = new MaterialPropertyBlock();
@@ -67,13 +74,13 @@ public class FakeInstallCover : MonoBehaviour
         renderer.SetPropertyBlock(_propertyBlock);
     }
 
-    private void OffCasset()
+    private void ControlActiveCasset(bool isActive)
     {
         List<CassetteObject> _listCassette = _managerCassette.ListCassette;
 
         for (int i = 0; i < _listCassette.Count; i++)
         {
-            _listCassette[i].gameObject.SetActive(false);
+            _listCassette[i].gameObject.SetActive(isActive);
         }
     }
 }

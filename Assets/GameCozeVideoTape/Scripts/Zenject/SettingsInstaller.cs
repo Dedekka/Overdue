@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Localization.Components;
 using UnityEngine.UI;
 using Zenject;
 
@@ -12,9 +13,15 @@ public class SettingsInstaller : MonoInstaller
     [SerializeField] private Slider _sliderMusic;
     [Header("Sliders sensitivity")]
     [SerializeField] private Slider _sliderSensitivity;
+    [Header("Sliders AutoSave")]
+    [SerializeField] private Slider _autoSave;
+    [SerializeField] private LocalizeStringEvent _autoSaveString;
     [Header("Language")]
     [SerializeField] private Button _buttonLanguageR;
     [SerializeField] private Button _buttonLanguageL;
+    [Header("ActivePanel")]
+    [SerializeField] private List<GameObject> _closeObject;
+    [SerializeField] private PageButton _settigsPanel;
     [SerializeField] private List<PageButton> _pageButtons;
 
     public override void InstallBindings()
@@ -46,7 +53,16 @@ public class SettingsInstaller : MonoInstaller
           .AsSingle();
 
         Container.BindInterfacesAndSelfTo<ControlPanelSettings>()
-          .AsSingle();
+          .AsSingle()
+          .WithArguments(_settigsPanel, _closeObject);
+
+        Container.BindInterfacesAndSelfTo<ControlTimeAutoSave>()
+          .AsSingle()
+          .WithArguments(_autoSave);
+
+        Container.BindInterfacesAndSelfTo<ChangerText>()
+          .AsSingle()
+          .WithArguments(_autoSave, _autoSaveString);
     }
 
     private void BindSound()

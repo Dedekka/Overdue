@@ -9,6 +9,7 @@ public class ConditionInstall : Condition
     
     public override void Initialization(GoalController goalController)
     {
+        base.Initialization(goalController);
         _listenerPresentSystem = goalController.GoalContext.ListenerPresentSystem.DecorPresentSystem;
         _isComplited = false;
         SetSub();

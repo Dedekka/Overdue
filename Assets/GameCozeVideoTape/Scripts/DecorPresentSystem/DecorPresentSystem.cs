@@ -16,10 +16,15 @@ public class DecorPresentSystem : MonoBehaviour
         _decorEffect = decorEffect;
     }
 
-    private void Start()
+    private void Awake()
     {
         Initialization();
     }
+
+    //private void Start()
+    //{
+    //    Initialization();
+    //}
 
     private void OnDisable()
     {
@@ -33,9 +38,19 @@ public class DecorPresentSystem : MonoBehaviour
     public void ControlVisible(int id)
     {
         if (BlockActive(id)) { return; }
-
         FindDataDecorSlot(id);
+    }
 
+    public void OnLoad(int idPresentEvent)
+    {
+        DataDecorSlot dataDecorSlot = _listDataDecorSlot.Find((x) => x.IdItem == idPresentEvent);
+
+        if (dataDecorSlot == null)
+        {
+            Debug.LogError($"DecorPresentSystem, OnLoad:{dataDecorSlot == null}");
+            return;
+        }
+        dataDecorSlot.DecorPresent.OnLoad();
     }
 
     private void Initialization()
