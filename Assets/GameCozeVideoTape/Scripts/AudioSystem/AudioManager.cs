@@ -17,6 +17,8 @@ public class AudioManager : IDisposable
     [Header("EventSound")]
     private EventInstance _doorInstance;
     private EventReference _doorOpen;
+    private EventReference _tapeList;
+    private EventInstance _tapeListInstance;
 
 
     [Header("AudioRecorder")]
@@ -33,6 +35,7 @@ public class AudioManager : IDisposable
 
     [Header("Present")]
     private EventReference _present_Drop;
+    private EventReference _present_PickUp;
 
     [Header("Garland")]
     private EventReference _garland_Active;
@@ -58,6 +61,7 @@ public class AudioManager : IDisposable
 
     public AudioManager(AudioSettings audioSettings, GroupEmitter groupEmitter)
     {
+        _tapeList = audioSettings.TapeList;
         _pickUp = audioSettings.PickUp;
         _snapCorrect = audioSettings.SnapCorrect;
         _snapWrong = audioSettings.SnapWrong;
@@ -70,6 +74,7 @@ public class AudioManager : IDisposable
         _tv_PickUp = audioSettings.Tv_PickUp;
         _tv_Install = audioSettings.Tv_Install;
         _present_Drop = audioSettings.Present_Drop;
+        _present_PickUp = audioSettings.Present_PickUp;
         _scroll = audioSettings.Scroll;
         _phone_Down = audioSettings.Phone_Down;
         _phone_Up = audioSettings.Phone_Up;
@@ -236,6 +241,11 @@ public class AudioManager : IDisposable
         Play(_present_Drop);
     }
 
+    public void PlayPresentPickUp()
+    {
+        Play(_present_PickUp);
+    }
+
     public void PlaySnapCorrect()
     {
         Play(_snapCorrect);
@@ -275,6 +285,21 @@ public class AudioManager : IDisposable
         eventInstance.release();
     }
 
+    public void PlaySoundInventoryEvent(float value)
+    {
+        
+        // parameter:/InventoryView
+
+
+        _tapeListInstance = RuntimeManager.CreateInstance(_tapeList); // Создаем событие Звука 
+
+        _tapeListInstance.setParameterByName("InventoryView", value); // Мы вводим информацию об положении в 3Д , а                       
+                                                                      //(RuntimeUtils.To3DAttributes) переводит наш Vector3 В понятный для Код 
+                                                                      //playHit.start(); // Запускаем воспроизведение 
+        _tapeListInstance.start();
+    }
+
+
     private void Play(EventReference eventReference)
     {
         if (!eventReference.IsNull)
@@ -299,6 +324,7 @@ public class AudioManager : IDisposable
                                                                    //playHit.start(); // Запускаем воспроизведение 
     }
 
+   
 
     private void CheckPlayingSmartEvent(ref EventReference eventReference, ref EventInstance eventInstance)
     {

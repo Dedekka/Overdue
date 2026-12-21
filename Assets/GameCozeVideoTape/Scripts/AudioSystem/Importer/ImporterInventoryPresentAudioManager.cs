@@ -16,16 +16,23 @@ public class ImporterInventoryPresentAudioManager : IDisposable, IInitializable
     public void Initialize()
     {
         _inventoryPresent.OnDrop += OnDrop;
+        _inventoryPresent.OnPickUp += OnPickUp;
     }
 
     public void Dispose()
     {
         _inventoryPresent.OnDrop -= OnDrop;
+        _inventoryPresent.OnPickUp -= OnPickUp;
     }
 
     private void OnDrop()
     {
         _audioManager.PlayPresentDrop();
+    }
+
+    private void OnPickUp()
+    {
+        _audioManager.PlayPresentPickUp();
     }
 
    
