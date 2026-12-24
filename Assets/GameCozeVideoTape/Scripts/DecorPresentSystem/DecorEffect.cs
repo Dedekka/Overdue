@@ -1,4 +1,7 @@
+using Cysharp.Threading.Tasks;
+using DG.Tweening;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class DecorEffect
 {
@@ -9,14 +12,37 @@ public class DecorEffect
         _decorInstallParticle = decorInstall;
     }
 
+    
 
-    public void SetPosition(Transform Position)
+    //public void ActiveEffect()
+    //{
+    //    _decorInstallParticle.Play();
+    //}
+
+    public async UniTask ActiveEffect(GameObject item, Transform position)
     {
-        _decorInstallParticle.transform.position = Position.position;
+        Debug.Log("start ActiveEffect");
+        SetPosition(position);
+        _decorInstallParticle.Play();
+
+      Vector3 _localScale = item.transform.localScale;
+
+        await ChangeScale(item, _localScale).Play().AsyncWaitForCompletion();
+        Debug.Log("End ActiveEffect");
     }
 
-    public void ActiveEffect()
+    private Tweener ChangeScale(GameObject item,Vector3 localScale)
     {
-        _decorInstallParticle.Play();
+        Tweener tweener = item.transform
+            .DOScale(localScale, 0.5f)
+            .From(0.2f)
+            .SetEase(Ease.InOutBack)
+            .SetLink(item);
+        return tweener;
+    }
+
+    private void SetPosition(Transform Position)
+    {
+        _decorInstallParticle.transform.position = Position.position;
     }
 }

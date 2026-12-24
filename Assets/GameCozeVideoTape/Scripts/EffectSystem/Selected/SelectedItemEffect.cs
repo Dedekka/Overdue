@@ -49,7 +49,7 @@ public class SelectedItemEffect
     private Material[] SetActionOutline(Material[] materials)
     {
         Material[] newMat = new Material[2];
-        newMat[0] = materials[0];
+        newMat[0] = _effectSettings.GreenBody;
         newMat[1] = _effectSettings.WrongShelfOutline;
         materials = newMat;
         return materials;

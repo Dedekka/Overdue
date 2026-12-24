@@ -9,6 +9,7 @@ public class EffectSettings : ScriptableObject
     public Material SelectionOutline => _selectionOutline;
     public Material WrongShelfOutline => _wrongShelfOutline;
     public Material CorrectPosition => _correctPosition;
+    public Material GreenBody => _greenBody;
     public Vector2 SweepPosRange => _sweepPosRange;
     public Color PresentItemColor => _presentItemColor;
     public Vector2 EmissiveStrenghRange => _emissiveStrenghRange;
@@ -32,5 +33,6 @@ public class EffectSettings : ScriptableObject
     [SerializeField] private float _emissiveTime = 1;
 
     [Header("PresentItem")]
+    [SerializeField] private Material _greenBody;
     [SerializeField] private Color _presentItemColor;
 }

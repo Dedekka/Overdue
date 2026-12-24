@@ -35,13 +35,25 @@ public class CameraMove : MonoBehaviour
         _moveAction = inputActions.Player.Move;
         //_sprintAction = inputActions.Player.Sprint;
         //_heightAction = inputActions.Player.Height;
-        _lookAction = inputActions.Player.Look;
+
         _sprintAction.Enable();
         _heightAction.Enable();
         _unLockLookAction.Enable();
-        inputActions.Player.Enable(); // вкл карту действий 
+        inputActions.Player.Enable();
+        _lookAction = inputActions.Player.Look;
+       // вкл карту действий 
         smoothmouseDelta = transform.localEulerAngles;
     }
+
+    private void OnDestroy()
+    {
+        _sprintAction.Dispose();
+        _heightAction.Dispose();
+        _unLockLookAction.Dispose();
+        inputActions.Player.Disable();
+    }
+
+
 
     private void Update()
     {

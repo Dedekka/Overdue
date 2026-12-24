@@ -154,6 +154,9 @@ public class GameInstaller : MonoInstaller
         Container.Bind<DecorChecker>()
            .AsSingle();
 
+        Container.Bind<DecorSlotEffect>()
+           .AsTransient();
+
         Container.Bind<Material>()
             .WithId("SlotMaterial")
             .FromInstance(_slotMaterial)

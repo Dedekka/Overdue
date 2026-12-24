@@ -4,18 +4,20 @@ using Zenject;
 
 public class DecorSlot : BazeInteracteble
 {
-    [SerializeField] private Material _decorMaterial;
+    //[SerializeField] private Material _decorMaterial;
     [SerializeField] private DecorRender _decorRender;
+    public event Action<bool> OnChangeShowPanel;
     private bool _isActiveSlot = false;
+
+
     [Inject(Id = "SlotMaterial")] private Material _slotMaterial;
 
     public event Action OnInteract;
-    //public event Action<bool> OnEnterCursor;
 
-    private void Awake()
-    {
-        _decorRender.SetMaterial(_slotMaterial, _decorMaterial);
-    }
+    //private void Awake()
+    //{
+    //    //_decorRender.SetMaterial(_slotMaterial);
+    //}
 
     protected override void Interact()
     {
@@ -23,15 +25,19 @@ public class DecorSlot : BazeInteracteble
         OnInteract?.Invoke();
     }
 
+    public GameObject GetItem()
+    {
+      return  _decorRender.Item;
+    }
+
     public void Initialization(SelectedItemEffect selectedItemEffect)
     {
         _decorRender.Initialization(selectedItemEffect);
+        _decorRender.SetMaterial(_slotMaterial);
     }
 
     public void ActiveSlot()
     {
-        // Decor Render - отображает финальное видение декора 
-        //_item.SetActive(true);
         _decorRender.ActiveDecor();
         gameObject.SetActive(false);
         _isActiveSlot = true;
@@ -43,6 +49,7 @@ public class DecorSlot : BazeInteracteble
         if (_isActiveSlot) { return; }
         _decorRender.VisibleSlot(isVisible);
         _isShowPanelUse = isVisible;
+        OnChangeShowPanel?.Invoke(_isShowPanelUse);
         //_item.SetActive(isVisible);
     }
 
