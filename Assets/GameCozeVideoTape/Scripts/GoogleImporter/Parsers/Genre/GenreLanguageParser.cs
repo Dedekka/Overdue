@@ -34,11 +34,11 @@ public class GenreLanguageParser : IGoogleParser
 
             case "En_Video":
                 _currentGenreSettings.En_Video = Resources.Load<VideoClip>(token); 
-                Debug.Log($"PresentsParser, Name:{token}");
+                //Debug.Log($"PresentsParser, Name:{token}");
                 break;
             case "Rus_Video":
                 _currentGenreSettings.Rus_Video = Resources.Load<VideoClip>(token);
-                Debug.Log($"PresentsParser, Name:{token}");
+                //Debug.Log($"PresentsParser, Name:{token}");
                 break;
             default:
                 throw new Exception($"Invalid header: {headerName}");

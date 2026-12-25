@@ -1,4 +1,5 @@
 using SaveLoadSystem;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 using Zenject;
@@ -20,6 +21,7 @@ public class GameInstaller : MonoInstaller
     [SerializeField] private Button _buttonTutorial;
     [Header("Materials")]
     [SerializeField] private Material _cassetteMaterial;
+    [SerializeField] private Texture _defaultCassetteTexture;
     [SerializeField] private Material _presentMaterial;
     //[SerializeField] private ControlCassetteLanguage _controlCassetteLanguage;
     [Header("Items")]
@@ -154,6 +156,9 @@ public class GameInstaller : MonoInstaller
         Container.Bind<DecorChecker>()
            .AsSingle();
 
+        Container.Bind<DecorSlotEffect>()
+           .AsTransient();
+
         Container.Bind<Material>()
             .WithId("SlotMaterial")
             .FromInstance(_slotMaterial)
@@ -185,7 +190,9 @@ public class GameInstaller : MonoInstaller
            .FromResource(PathConst.DataPresentAsset)
            .AsSingle();
 
-
+        Container.Bind<DataAtlasCover>()
+           .FromResource(PathConst.DataAtlasCoverAsset)
+           .AsSingle();
 
         Container.Bind<DataPresentLanguage>()
            .FromResource(PathConst.DataPresentLanguageAsset)
@@ -265,7 +272,9 @@ public class GameInstaller : MonoInstaller
           .FromInstance(_shelfSlotSettings)
           .AsSingle();
 
-
+        Container.BindInterfacesAndSelfTo<ListCover>()
+         .AsSingle()
+         .WithArguments(_defaultCassetteTexture);
     }
 
     private void BindSystem()

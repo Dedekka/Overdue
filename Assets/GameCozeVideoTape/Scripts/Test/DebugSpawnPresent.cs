@@ -1,9 +1,14 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Zenject;
 
 public class DebugSpawnPresent : MonoBehaviour
 {
+    [SerializeField] private TMP_InputField _one;
+    [SerializeField] private TMP_InputField _two;
+    [SerializeField] private TMP_InputField _three;
+
     private PresentEventManager _realizerPresent;
     private PresentEffect _presentEffect;
 
@@ -21,17 +26,17 @@ public class DebugSpawnPresent : MonoBehaviour
 
         if (Keyboard.current.digit1Key.wasPressedThisFrame)
         {
-            SpawnPresent(1);
+            SpawnPresent(GetId(_one, 1));
         }
 
         if (Keyboard.current.digit2Key.wasPressedThisFrame)
         {
-            SpawnPresent(3);
+            SpawnPresent(GetId(_two, 3));
         }
 
         if (Keyboard.current.digit3Key.wasPressedThisFrame)
         {
-            SpawnPresent(6);
+            SpawnPresent(GetId(_three, 6));
         }
     }
 
@@ -46,5 +51,12 @@ public class DebugSpawnPresent : MonoBehaviour
         _presentEffect.SetCallData(presentEvent);
         _presentEffect.ActivationPresentEffect();
         _realizerPresent.ActiveEvent(false);
+    }
+
+    private int GetId(TMP_InputField inputField, int id)
+    {
+        int idPresent = int.TryParse(inputField.text, out idPresent) ? idPresent : id;
+
+        return idPresent;
     }
 }

@@ -1,7 +1,6 @@
 using Cysharp.Threading.Tasks;
 using UnityEditor;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class GoogleMenu
 {
@@ -12,8 +11,8 @@ public class GoogleMenu
     private const string CassetteBackDataSheet_id = "1k8cSj2sXWLB4yUOlzzVzKlcd6OrpJg_HJqd2g376_dU";
 
 
-    //private const string Credentials_path = "W:/_WorkSpace/Overdue/KeyGoogle/overdue-503208-623ff1e581e7.json";
-    private const string Credentials_path = "H:/_WorkProject/Overdue/KeyGoogleSheets/overdue-503208-d39af501a561.json";
+    private const string Credentials_path = "W:/_WorkSpace/Overdue/KeyGoogle/overdue-503208-623ff1e581e7.json";
+    //private const string Credentials_path = "H:/_WorkProject/Overdue/KeyGoogleSheets/overdue-503208-d39af501a561.json";
     #endregion
 
     #region Sheets Name
@@ -35,6 +34,7 @@ public class GoogleMenu
     private const string KeyboardLanguage_sheets_name = "KeyboardLanguage";
     private const string BazeTagTypeDevice_sheets_name = "BazeTagTypeDevice";
     private const string FullScreenTutorialPanel_sheets_name = "FullScreenTutorialKey";
+    private const string BazeAtlasCover_sheets_name = "BazeAtlasCover";
     //private const string LanguageDialogue_sheets_name = "LanguageDialogue";
 
 
@@ -56,12 +56,13 @@ public class GoogleMenu
         await FullScreenTutorialKey(gameSettings, sheetsImporter);
         await TagTypeDevice(gameSettings, sheetsImporter);
 
-         sheetsImporter = new GoogleImporter(Credentials_path, CassetteDataSheet_id);
+        sheetsImporter = new GoogleImporter(Credentials_path, CassetteDataSheet_id);
         await Genre(gameSettings, sheetsImporter);
         await Item(gameSettings, sheetsImporter);
         await Dialogs(gameSettings, sheetsImporter);
         await Events(gameSettings, sheetsImporter);
         await MusicCassette(gameSettings, sheetsImporter);
+        await AtlasCover(gameSettings, sheetsImporter);
 
         sheetsImporter = new GoogleImporter(Credentials_path, CassetteLanguageSheet_id);
         await ItemLanguage(gameSettings, sheetsImporter);
@@ -73,7 +74,7 @@ public class GoogleMenu
         await GamePadKeyboardLanguage(gameSettings, sheetsImporter);
 
 
-       
+
         SaveSettings(gameSettings);
     }
 
@@ -100,6 +101,7 @@ public class GoogleMenu
         SaveAssetsType(ScriptableObject.CreateInstance<DataTagTypeDevice>(), mainGoogleSettings, PathConst.DataTagTypeDevicePath);
         SaveAssetsType(ScriptableObject.CreateInstance<DataFullScreenTutorialKey>(), mainGoogleSettings, PathConst.DataFullScreenTutorialKeyPath);
         SaveAssetsType(ScriptableObject.CreateInstance<DataAnalyticsEvent>(), mainGoogleSettings, PathConst.DataAnalyticsEventPath);
+        SaveAssetsType(ScriptableObject.CreateInstance<DataAtlasCover>(), mainGoogleSettings, PathConst.DataAtlasCoverPath);
 
         #endregion
         #region GameLanguage
@@ -118,11 +120,11 @@ public class GoogleMenu
         parameter.Initialization(mainGoogleSettings);
         if (parameter is ScriptableObject scriptableObject)
         {
-        SaveAssets(path, scriptableObject);
+            SaveAssets(path, scriptableObject);
         }
         else
         {
-            
+
             Debug.LogError("Not Found ScriptableObject");
         }
     }
@@ -174,6 +176,12 @@ public class GoogleMenu
         await sheetsImporter.DownloandAndParseSheet(MusicCassette_sheets_name, musicCassetteParser);
     }
 
+    private static async UniTask AtlasCover(MainGoogleSettings gameSettings, GoogleImporter sheetsImporter)
+    {
+        AtlasCoverParser atlasCoverParser = new AtlasCoverParser(gameSettings);
+        await sheetsImporter.DownloandAndParseSheet(BazeAtlasCover_sheets_name, atlasCoverParser);
+    }
+    
     private static async UniTask TutorialEvent(MainGoogleSettings gameSettings, GoogleImporter sheetsImporter)
     {
         TutorialEventParser tutorialEventParser = new TutorialEventParser(gameSettings);
@@ -198,7 +206,7 @@ public class GoogleMenu
         AnalyticsEventParser tutorialEventParser = new AnalyticsEventParser(gameSettings);
         await sheetsImporter.DownloandAndParseSheet(AnalyticsEvent_sheets_name, tutorialEventParser);
     }
-    
+
     #endregion
 
     #region GameLanguage
@@ -220,7 +228,7 @@ public class GoogleMenu
         await sheetsImporter.DownloandAndParseSheet(DialogueLanguage_sheets_name, LanguageParser);
     }
 
-  
+
 
     private static async UniTask PresentLanguage(MainGoogleSettings gameSettings, GoogleImporter sheetsImporter)
     {
@@ -246,6 +254,6 @@ public class GoogleMenu
         await sheetsImporter.DownloandAndParseSheet(KeyboardLanguage_sheets_name, tutorialEventLanguageParser);
     }
     #endregion
-    
+
 }
 

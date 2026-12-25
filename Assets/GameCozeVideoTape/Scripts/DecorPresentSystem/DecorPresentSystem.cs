@@ -1,20 +1,19 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using Zenject;
 
 public class DecorPresentSystem : MonoBehaviour
 {
     [SerializeField] private List<DataDecorSlot> _listDataDecorSlot;
     private DataDecorSlot _currentDataDecorSlot;
-    private DecorEffect _decorEffect;
+    //private DecorEffect _decorEffect;
     public event Action<int> OnInstall;
 
-    [Inject]
-    public void Construct(DecorEffect decorEffect)
-    {
-        _decorEffect = decorEffect;
-    }
+    //[Inject]
+    //public void Construct(DecorEffect decorEffect)
+    //{
+    //    _decorEffect = decorEffect;
+    //}
 
     private void Awake()
     {
@@ -57,7 +56,9 @@ public class DecorPresentSystem : MonoBehaviour
     {
         foreach (var shelf in _listDataDecorSlot)
         {
-            if (shelf.DecorPresent == null) { return; }
+            if (shelf.DecorPresent == null) { continue; }
+
+            Debug.Log($"DecorPresentSystem -? {shelf.DecorPresent.gameObject.name}");
             shelf.DecorPresent.Initialization(shelf.IdItem);
             shelf.DecorPresent.OnInstall += OnInstallDecor;
         }
@@ -74,18 +75,18 @@ public class DecorPresentSystem : MonoBehaviour
             HideDecor();
 
             _currentDataDecorSlot = _listDataDecorSlot.Find((x) => x.IdItem == id);
-            if (_currentDataDecorSlot == null) { return; }
+            if (_currentDataDecorSlot == null || _currentDataDecorSlot.DecorPresent == null) { return; }
             _currentDataDecorSlot.DecorPresent.OnControlVisible(true);
         }
     }
 
     private void HideDecor()
     {
-        if (_currentDataDecorSlot != null)
-        {
-            _currentDataDecorSlot.DecorPresent.OnControlVisible(false);
-            _currentDataDecorSlot = null;
-        }
+        if (_currentDataDecorSlot == null || _currentDataDecorSlot.DecorPresent == null) { return; }
+
+        _currentDataDecorSlot.DecorPresent.OnControlVisible(false);
+        _currentDataDecorSlot = null;
+
     }
 
     private bool BlockActive(int id)
@@ -103,8 +104,8 @@ public class DecorPresentSystem : MonoBehaviour
 
     private void OnInstallDecor(DecorPresent DecorPresent)
     {
-        _decorEffect.SetPosition(DecorPresent.transform);
-        _decorEffect.ActiveEffect();
+        //_decorEffect.SetPosition(DecorPresent.transform);
+        //_decorEffect.ActiveEffect();
         OnInstall?.Invoke(DecorPresent.IdItem);
     }
 

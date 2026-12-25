@@ -11,6 +11,8 @@ public class MainGoogleSettings
     public List<ItemLanguage> Language;
     [Header("Items")]
     public List<ItemSettings> Items;
+    [Header("AtlasSettings")]
+    public List<CoverAtlasSettings> AtlasSettings;
     [Header("Dialogue")]
     public List<PresentSettings> Presents;
     public List<PresentLanguageSettings> PresentLanguage;

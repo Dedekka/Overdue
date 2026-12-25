@@ -16,6 +16,7 @@ public class AudioSettings : ScriptableObject
     public EventReference Tv_Install => _tv_Install;
     public EventReference Tv_PickUp => _tv_PickUp;
     public EventReference Present_Drop => _present_Drop;
+    public EventReference Present_PickUp => _present_PickUp;
     public EventReference Scroll => _scroll;
     public EventReference Phone_Down => _phone_Down;
     public EventReference Phone_Up => _phone_Up;
@@ -23,6 +24,7 @@ public class AudioSettings : ScriptableObject
     public EventReference Ui_LoadScene => _ui_LoadScene;
     public EventReference Ui_Slider => _ui_Slider;
     public EventReference Ui_Click => _ui_Click;
+    public EventReference TapeList => _tapeList;
     public EventReference Garland_Active => _garland_Active;
     public EventReference Cat_idle => _cat_idle;
     public EventReference Cat_meow => _cat_meow;
@@ -47,6 +49,7 @@ public class AudioSettings : ScriptableObject
     [SerializeField] private EventReference _tv_Install;
     [Header("Present")]
     [SerializeField] private EventReference _present_Drop;
+    [SerializeField] private EventReference _present_PickUp;
     [Header("Garland")]
     [SerializeField] private EventReference _garland_Active;
     [Header("Phone")]
@@ -58,6 +61,7 @@ public class AudioSettings : ScriptableObject
     [SerializeField] private EventReference _ui_LoadScene;
     [SerializeField] private EventReference _ui_Slider;
     [SerializeField] private EventReference _ui_Click;
+    [SerializeField] private EventReference _tapeList;
     [Header("Cat")]
     [SerializeField] private EventReference _cat_idle;
     [SerializeField] private EventReference _cat_meow;

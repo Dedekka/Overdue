@@ -12,7 +12,7 @@ public class ItemSettings
     public int Id;
     public int IdGenre;
     public int IdSubGenre;
-    public string Material;
+    public TypeCoverAtlas Atlas;
     public int MaterialIndex;
     public int StikerIndex;
 }
@@ -97,4 +97,22 @@ public class GenreVideo
         Audio = audio;
         IdGenre = idGenre;
     }
+}
+
+[Serializable]
+public class CoverAtlasSettings
+{
+    public int ID;
+    public TypeCoverAtlas TypeAtlas;
+    public string Path;
+    public string Description;
+}
+
+    [Serializable]
+public enum TypeCoverAtlas
+{
+    Cover_1 = 1,
+    Cover_2,
+    Cover_3,
+    Cover_4
 }

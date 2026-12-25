@@ -39,22 +39,22 @@ public class PlayerInstaller : MonoInstaller
 
         Container.BindInterfacesAndSelfTo<PlayerMove>()
             .AsSingle()
-            .WithArguments( _characterController, _groundPoint)
+            .WithArguments(_characterController, _groundPoint)
             .NonLazy();
 
         Container.Bind<PlayerLook>()
             .AsSingle()
-            .WithArguments( _headSlot, _playerCharecter.transform)
+            .WithArguments(_headSlot, _playerCharecter.transform)
             .NonLazy();
 
         Container.BindInterfacesAndSelfTo<PlayerInteracteble>()
             .AsSingle()
-            .WithArguments( _headSlot)
+            .WithArguments(_headSlot)
             .NonLazy();
 
         Container.BindInterfacesAndSelfTo<PlayerAim>()
             .AsSingle()
-            .WithArguments( cinemachineCamera)
+            .WithArguments(cinemachineCamera)
             .NonLazy();
 
         Container.BindInterfacesAndSelfTo<PlayerInventory>()
@@ -63,15 +63,15 @@ public class PlayerInstaller : MonoInstaller
 
         Container.BindInterfacesAndSelfTo<PlayerSmoothLogic>()
             .AsSingle()
-            .WithArguments( _bodyLogic);
+            .WithArguments(_bodyLogic);
 
         Container.Bind<InventoryCassette>()
             .AsSingle()
-            .WithArguments( _handSlot, _inventorySlot);
+            .WithArguments(_handSlot, _inventorySlot);
 
         Container.Bind<InventoryPresent>()
             .AsSingle()
-            .WithArguments( _slotItem_0);
+            .WithArguments(_slotItem_0);
 
         Container.BindInterfacesAndSelfTo<PlayerStateControl>()
            .AsSingle();
@@ -96,6 +96,9 @@ public class PlayerInstaller : MonoInstaller
         Container.BindInterfacesAndSelfTo<ImporterAimMove>()
             .AsSingle()
             .NonLazy();
+
+        Container.BindInterfacesAndSelfTo<ImporterInventoryViewAudio>()
+         .AsSingle();
 
         Container.BindInterfacesAndSelfTo<ImporterAimSensitivity>()
             .AsSingle()

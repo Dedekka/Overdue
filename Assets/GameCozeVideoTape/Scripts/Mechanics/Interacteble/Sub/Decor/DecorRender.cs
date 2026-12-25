@@ -6,41 +6,60 @@ using UnityEngine;
 [Serializable]
 public class DecorRender
 {
-    [SerializeField] private GameObject _item;
-    [SerializeField] private List<Renderer> _renderer;
+    public GameObject Item;
+   
+    //[SerializeField] private List<Renderer> _renderer;
+    private List<DataItemRender> _dataItemRender;
     private Material _slotMaterial;
-    private Material _decorMaterial;
     private SelectedItemEffect _selectedItemEffect;
 
 
     public void Initialization(SelectedItemEffect selectedItemEffect)
     {
         _selectedItemEffect = selectedItemEffect;
+        _dataItemRender = new List<DataItemRender>();
     }
 
-    public void SetMaterial(Material slotMaterial, Material decorMaterial)
+    public void SetMaterial(Material slotMaterial)
     {
         _slotMaterial = slotMaterial;
-        _decorMaterial = decorMaterial;
+        Renderer[] renderers = Item.GetComponentsInChildren<Renderer>();
+      
+        for (int i = 0; i < renderers.Length; i++)
+        {
+            DataItemRender dataItemRender = new DataItemRender();
+            dataItemRender.Renderer = renderers[i];
+            dataItemRender.Materials = dataItemRender.Renderer.materials;
+            _dataItemRender.Add(dataItemRender);
+        }
     }
 
     public void VisibleSlot(bool visible)
     {
-        _item.SetActive(visible);
-        for (int i = 0; i < _renderer.Count; i++)
+        Item.SetActive(visible);
+        Debug.Log($"DataItemRender-? {_dataItemRender == null}, Item:{Item.name}");
+
+        for (int i = 0; i < _dataItemRender.Count; i++)
         {
-            _renderer[i].material = _slotMaterial;
-            _selectedItemEffect.ControlActionOutline(_renderer[i]);
+            _selectedItemEffect.ControlActionOutline(_dataItemRender[i].Renderer);
         }
     }
 
     public void ActiveDecor()
     {
-        _item.SetActive(true);
-        for (int i = 0; i < _renderer.Count; i++)
+        Item.SetActive(true);
+        for (int i = 0; i < _dataItemRender.Count; i++)
         {
-            _renderer[i].material = _decorMaterial;
-            _selectedItemEffect.ClearEffects(_renderer[i]);
+            _selectedItemEffect.ClearEffects(_dataItemRender[i].Renderer);
+            _dataItemRender[i].Renderer.materials = _dataItemRender[i].Materials;
         }
     }
+}
+
+[Serializable]
+public class DataItemRender
+{
+    public Renderer Renderer;
+    public Material[] Materials;
+
 }
