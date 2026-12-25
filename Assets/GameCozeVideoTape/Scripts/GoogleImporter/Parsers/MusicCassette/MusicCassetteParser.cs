@@ -31,11 +31,6 @@ public class MusicCassetteParser : IGoogleParser
             case "Audio":
                 _currentGenreSettings.Audio = token;
                 break;
-
-            //case "Description":
-            //    _currentGenreSettings.Description = token;
-            //    break;
-
             case "MusicIndex":
                 _currentGenreSettings.MusicIndex = Convert.ToInt32(token);
                 break;

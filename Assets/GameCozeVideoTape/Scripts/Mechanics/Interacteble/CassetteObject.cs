@@ -38,7 +38,6 @@ public class CassetteObject : BazeInteracteble, IItemble
         _installItem = installItem;
         _managerCassette = managerCassette;
         _cassetteEffects = cassetteEffects;
-
     }
 
     private void Awake()

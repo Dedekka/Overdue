@@ -11,6 +11,7 @@ public static class PathConst
     public const string DataFullScreenTutorialKeyPath = "Assets/Resources/Data/DataFullScreenTutorialKey.asset";
     public const string DataTutorialPanelKeyPath = "Assets/Resources/Data/DataTutorialPanelKey.asset";
     public const string DataAnalyticsEventPath = "Assets/Resources/Data/DataAnalyticsEvent.asset";
+    public const string DataAtlasCoverPath = "Assets/Resources/Data/DataAtlasCover.asset";
     public const string DataMusicLanguagePath = "Assets/Resources/Data/DataMusicLanguage.asset";
     public const string DataDialogLanguagePath = "Assets/Resources/Data/DataDialogLanguage.asset";
     public const string DataOperaLanguagePath = "Assets/Resources/Data/DataOperaLanguage.asset";
@@ -36,6 +37,7 @@ public static class PathConst
     public const string DataOperaAsset = "Data/DataOpera";
     public const string LanguageCassetsAsset ="Data/LanguageCassets";
     public const string DataPresentAsset = "Data/DataPresent";
+    public const string DataAtlasCoverAsset = "Data/DataAtlasCover";
     public const string DataOperaLanguageAsset = "Data/DataOperaLanguage";
     public const string DataPresentLanguageAsset = "Data/DataPresentLanguage";
     public const string DataGenreAsset = "Data/DataGenre";

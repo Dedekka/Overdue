@@ -54,8 +54,8 @@ public class ItemSettingsParser : IGoogleParser
                 _currentitemSettings.IdSubGenre = _currentSubGenreSettings.IdSubGenre;
                 break;
 
-            case "Material":
-                _currentitemSettings.Material = token;
+            case "Atlas":
+                _currentitemSettings.Atlas = FindType(token);
                 break;
 
             case "MaterialIndex":
@@ -69,5 +69,20 @@ public class ItemSettingsParser : IGoogleParser
             default:
                 throw new Exception($"Invalid header: {headerName}");
         }
+    }
+
+
+    private TypeCoverAtlas FindType(string text)
+    {
+        TypeCoverAtlas typeCoverAtlas = text switch
+        {
+            "Cover_1" => TypeCoverAtlas.Cover_1,
+            "Cover_2" => TypeCoverAtlas.Cover_2,
+            "Cover_3" => TypeCoverAtlas.Cover_3,
+            "Cover_4" => TypeCoverAtlas.Cover_4,
+
+            _ => TypeCoverAtlas.Cover_1,
+        };
+        return typeCoverAtlas;
     }
 }
