@@ -212,13 +212,14 @@ MonoBehaviour:
   _buttonSettings: {fileID: 0}
   _buttonTutorial: {fileID: 0}
   _cassetteMaterial: {fileID: 2100000, guid: f3ac4eadba2f9184ebb6f98354eb977b, type: 2}
+  _defaultCassetteTexture: {fileID: 18700000, guid: 8d841e0013b97eb47829ea92f52c3d15, type: 3}
   _presentMaterial: {fileID: 2100000, guid: 893ed82fe1867654cbf4c42fea25be16, type: 2}
   _pickUpSettings: {fileID: 11400000, guid: 3944792fb45878c4fa87a1ae348afcdc, type: 2}
   _shelfSlotSettings: {fileID: 11400000, guid: d3f5e22dc7347e44cb6de11bc8bc4dc6, type: 2}
   _timeWaitCheckPhysics: 0.5
   _decorMaterial: {fileID: 2100000, guid: c6ca8123eb88d2e4ebcfb346e068eae7, type: 2}
   _slotMaterial: {fileID: 2100000, guid: 840e2dd2dd27f564b87d12a2760eb365, type: 2}
-  _maxRack: 60
+  _maxRack: 67
   _maxCassette: 300
   _tv: {fileID: 0}
   _packageSystem: {fileID: 0}
@@ -304,9 +305,8 @@ MonoBehaviour:
     SoundUi: 1
   - Selectable: {fileID: 0}
     SoundUi: 1
-  - Selectable: {fileID: 0}
-    SoundUi: 1
   _selectUiSoundSlider:
+  - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
   - {fileID: 0}
