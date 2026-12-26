@@ -19,6 +19,8 @@ public class ControlCassetteLanguage
         for (int i = 0; i < cassettes.Count; i++)
         {
             tempCassette = cassettes[i];
+            if (tempCassette.ItemSettings == null) { continue; }
+
             tempCassette.SetLanguage(SetLanguage(tempCassette.Id));
         }
     }
@@ -26,7 +28,7 @@ public class ControlCassetteLanguage
     private string SetLanguage(int id)
     {
         ItemLanguage ItemLanguage = _dataLanguage.GetItem(id);
-       return ItemLanguage.GetLanguage(_currentLanguage);
+        return ItemLanguage.GetLanguage(_currentLanguage);
         //return ItemLanguage.En;
     }
 }

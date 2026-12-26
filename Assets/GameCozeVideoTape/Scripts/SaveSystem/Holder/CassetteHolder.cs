@@ -40,9 +40,9 @@ namespace SaveLoadSystem
             {
 
                 tempCassette = cassetteObject[i];
+                if (tempCassette.ItemSettings == null) { continue; }
                 tempCassetteItem = LoadedItems.Find((x)=>x.Id == tempCassette.Id);
                 //tempCassetteItem = LoadedItems[i];
-
                 if (tempCassette.Id != tempCassetteItem.Id)
                 {
                     Debug.LogError($"Not found Id, tempCassette.Id:{tempCassette.Id},tempCassetteItem.Id:{tempCassetteItem.Id} ");

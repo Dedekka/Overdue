@@ -58,7 +58,7 @@ public class DecorPresentSystem : MonoBehaviour
         {
             if (shelf.DecorPresent == null) { continue; }
 
-            Debug.Log($"DecorPresentSystem -? {shelf.DecorPresent.gameObject.name}");
+            //Debug.Log($"DecorPresentSystem -? {shelf.DecorPresent.gameObject.name}");
             shelf.DecorPresent.Initialization(shelf.IdItem);
             shelf.DecorPresent.OnInstall += OnInstallDecor;
         }

@@ -43,6 +43,7 @@ public class ImporterInventoryUI : IDisposable, IInitializable
 
     private string GetStiker(CassetteObject cassetteObject)
     {
+        if (cassetteObject.ItemSettings == null) { return""; }
         int idStiker = cassetteObject.ItemSettings.StikerIndex;
         string stiker = $"<sprite=\"StikersAtlas\" index={idStiker}>";
         return stiker;
