@@ -20,8 +20,6 @@ public class AtlasCoverParser : IGoogleParser
         {
             case "ID":
                 int id = Convert.ToInt32(token);
-                Debug.Log($"AtlasCoverParser, Id:{id}");
-
                 _currentGenreSettings = new CoverAtlasSettings()
                 {
                     ID = id,

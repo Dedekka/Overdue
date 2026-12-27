@@ -19,7 +19,7 @@ public class ControlCassetteLanguage
         for (int i = 0; i < cassettes.Count; i++)
         {
             tempCassette = cassettes[i];
-            if (tempCassette.ItemSettings == null) { continue; }
+            //if (tempCassette.ItemSettings == null) { continue; }
 
             tempCassette.SetLanguage(SetLanguage(tempCassette.Id));
         }

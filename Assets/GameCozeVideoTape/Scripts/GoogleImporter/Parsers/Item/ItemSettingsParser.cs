@@ -80,6 +80,8 @@ public class ItemSettingsParser : IGoogleParser
             "Cover_2" => TypeCoverAtlas.Cover_2,
             "Cover_3" => TypeCoverAtlas.Cover_3,
             "Cover_4" => TypeCoverAtlas.Cover_4,
+            "Cover_5" => TypeCoverAtlas.Cover_4,
+            "Cover_6" => TypeCoverAtlas.Cover_4,
 
             _ => TypeCoverAtlas.Cover_1,
         };

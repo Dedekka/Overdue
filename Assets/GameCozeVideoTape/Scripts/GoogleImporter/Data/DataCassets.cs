@@ -34,7 +34,7 @@ public class DataCassets : ScriptableObject, IDatable
             tempCassette = cassettes[i];
 
             ItemSettings tempSettings = GetItem(tempCassette.Id);
-            if (tempSettings == null) { continue; }
+            //if (tempSettings == null) { continue; }
 
             tempCassette.SetSettings(tempSettings);
         }

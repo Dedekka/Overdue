@@ -28,25 +28,12 @@ public class ItemLanguageParser : IGoogleParser
                 _currentitemSettings.Original_Title = token;
                 break;
 
-            case "Zh":
-                _currentitemSettings.ZHCN = token;
-                break;
-
             case "En":
                 _currentitemSettings.En = token;
                 break;
 
-            case "De":
-                _currentitemSettings.DE = token;
-                break;
-            case "Es":
-                _currentitemSettings.ES = token;
-                break;
             case "Rus":
                 _currentitemSettings.Ru = token;
-                break;
-            case "Ja":
-                _currentitemSettings.JPN = token;
                 break;
 
             default:

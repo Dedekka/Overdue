@@ -67,13 +67,13 @@ MonoBehaviour:
     SoundLine:
     - IdLine: 1
       PathFmod: event:/Dialogs/Ray_Simple_1/2
-    - IdLine: 2
-      PathFmod: event:/Dialogs/Ray_Simple_1/2
   - DialogueName: Ray_Post_Intro
     Id: 5
     NameCharacter: Player
     SoundLine:
     - IdLine: 1
+      PathFmod: event:/Dialogs/Ray_Simple_1/1
+    - IdLine: 2
       PathFmod: event:/Dialogs/Ray_Simple_1/2
   - DialogueName: Ray_PickUp
     Id: 6

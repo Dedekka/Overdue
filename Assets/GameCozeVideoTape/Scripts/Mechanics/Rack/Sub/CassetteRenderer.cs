@@ -27,9 +27,9 @@ public class CassetteRenderer
         {
             tempCassetteObject = listCassette[i];
             //if (tempCassetteObject.ItemSettings == null) { continue; }
-            int MaterialIndex = Random.Range(0, 300);
-            //_viewRenderer.Initialization(_material, tempCassetteObject.gameObject, tempCassetteObject.ItemSettings.MaterialIndex);
-            _viewRenderer.Initialization(_material, tempCassetteObject.gameObject, MaterialIndex);
+            //int MaterialIndex = Random.Range(0, 300);
+            _viewRenderer.Initialization(_material, tempCassetteObject.gameObject, tempCassetteObject.ItemSettings.MaterialIndex);
+            //_viewRenderer.Initialization(_material, tempCassetteObject.gameObject, MaterialIndex);
 
             GetTextureCover(tempCassetteObject);
         }
@@ -37,8 +37,8 @@ public class CassetteRenderer
 
     private void GetTextureCover(CassetteObject cassette)
     {
-        Texture tempTexture = _listCover.GetIdAtlas(TypeCoverAtlas.Cover_4);
-        //Texture tempTexture = _listCover.GetIdAtlas(cassette.ItemSettings.Atlas);
+        //Texture tempTexture = _listCover.GetIdAtlas(TypeCoverAtlas.Cover_4);
+        Texture tempTexture = _listCover.GetIdAtlas(cassette.ItemSettings.Atlas);
 
         _viewRenderer.ChangeCover(cassette, tempTexture);
 

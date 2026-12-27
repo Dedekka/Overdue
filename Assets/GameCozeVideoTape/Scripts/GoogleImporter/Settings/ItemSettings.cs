@@ -24,10 +24,6 @@ public class ItemLanguage
     public int Id;
     public string En;
     public string Ru;
-    public string DE;
-    public string ES;
-    public string JPN;
-    public string ZHCN;
 
     public string GetLanguage(Language language)
     {
@@ -35,10 +31,6 @@ public class ItemLanguage
         {
             Language.en => En,
             Language.ru => Ru,
-            Language.DE => DE,
-            Language.ES => ES,
-            Language.JPN => JPN,
-            Language.ZHCN => ZHCN,
             _ => throw new NotImplementedException()
         };
         return currentLanguage;
@@ -102,10 +94,10 @@ public class GenreVideo
 [Serializable]
 public class CoverAtlasSettings
 {
+    public string Description;
     public int ID;
     public TypeCoverAtlas TypeAtlas;
     public string Path;
-    public string Description;
 }
 
     [Serializable]
@@ -114,5 +106,7 @@ public enum TypeCoverAtlas
     Cover_1 = 1,
     Cover_2,
     Cover_3,
-    Cover_4
+    Cover_4,
+    Cover_5,
+    Cover_6
 }
