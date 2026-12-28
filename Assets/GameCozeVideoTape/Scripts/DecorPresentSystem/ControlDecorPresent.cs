@@ -73,7 +73,6 @@ public class ControlDecorPresent : IInitializable, IDisposable
         }
     }
 
-
     private void OnInstall(int idPresentEvent)
     {
         bool isInstall;
@@ -83,10 +82,7 @@ public class ControlDecorPresent : IInitializable, IDisposable
         }
         else
         {
-            if (isInstall)
-            {
-                Debug.LogError($"OnInstall, isInstall:{isInstall}");
-            }
+            LoadPresents.Add(idPresentEvent, true);
         }
     }
 
