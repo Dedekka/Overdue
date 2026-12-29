@@ -95,7 +95,7 @@ public class GamePadSelecter
     {
         _countPanel = 0;
         _maxPanel = 0;
-        Debug.Log($"GamePadSelecter, ResetId:");
+        //Debug.Log($"GamePadSelecter, ResetId:");
         _controlPanelSettings.ActivePanel(_countPanel);
         _tutorialControlPanelSettings.ActivePanel(_countPanel);
 

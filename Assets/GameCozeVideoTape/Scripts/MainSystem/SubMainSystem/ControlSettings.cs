@@ -21,7 +21,7 @@ public class ControlSettings
 
     public void ChangeStateAutoSave(AutoSaveState stateTimeWaitAutoSave)
     {
-        Debug.Log($"Sensitivity:{stateTimeWaitAutoSave}");
+        //Debug.Log($"Sensitivity:{stateTimeWaitAutoSave}");
         StateTimeWaitAutoSave = stateTimeWaitAutoSave;
     }
 

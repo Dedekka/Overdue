@@ -61,7 +61,7 @@ public class HistorySystem : IInitializable, IDisposable
         }
         if (_currentEvent == null) { return; }
         if (_waitCompliteEvent) { return; }
-        Debug.Log($"ProgressHistory, IdEventHistory:{_currentEvent.IdEventHistory}");
+        //Debug.Log($"ProgressHistory, IdEventHistory:{_currentEvent.IdEventHistory}");
         if (_currentEvent.CountCassette <= successInstall)
         {
             OnActiveEvent?.Invoke(_currentEvent);
@@ -71,10 +71,10 @@ public class HistorySystem : IInitializable, IDisposable
 
     public void ComplitedHistoryEvent()
     {
-        Debug.Log($"Complited_CountHistoryEvent:{_countHistoryEvent}");
+        //Debug.Log($"Complited_CountHistoryEvent:{_countHistoryEvent}");
         _waitCompliteEvent = false;
         _countHistoryEvent++;
-        Debug.Log($"UP_CountHistoryEvent:{_countHistoryEvent}");
+        //Debug.Log($"UP_CountHistoryEvent:{_countHistoryEvent}");
         ChangeCurrentEvent();
     }
 
@@ -118,17 +118,17 @@ public class HistorySystem : IInitializable, IDisposable
     private void FindEvent(BazeEvent bazeEvent)
     {
         _waitCompliteEvent = true;
-        Debug.Log($"FindEvent IdEventHistory:{bazeEvent.IdEventHistory}");
+        //Debug.Log($"FindEvent IdEventHistory:{bazeEvent.IdEventHistory}");
         if (bazeEvent is PresentEvent presentEvent)
         {
             _controlPresentEvent.SetEvent(presentEvent);
-            Debug.Log($"PresentEvent , Подарок: {presentEvent.IDPresent}");
+            //Debug.Log($"PresentEvent , Подарок: {presentEvent.IDPresent}");
             return;
         }
 
         if (bazeEvent is PhoneEvent PhoneEvent)
         {
-            Debug.Log($"PhoneEvent, Звонок: {PhoneEvent.IDDialogue}");
+            //Debug.Log($"PhoneEvent, Звонок: {PhoneEvent.IDDialogue}");
             _controlPhoneAnswer.SetEvent(PhoneEvent);
             return;
         }

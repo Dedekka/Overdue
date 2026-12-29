@@ -106,7 +106,7 @@ public class GoalController : IInitializable, IDisposable
         bool isFirstUse = false;
         if (_loadedIdGoal.Exists((x) => x.Id == idGoalEvent && x.IsComplited))
         {
-            Debug.Log($"Double add idGoalEvent:{idGoalEvent}");
+            //Debug.Log($"Double add idGoalEvent:{idGoalEvent}");
         }
         else
         {

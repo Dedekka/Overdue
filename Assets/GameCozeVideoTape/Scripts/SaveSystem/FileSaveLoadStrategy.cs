@@ -41,7 +41,7 @@ namespace SaveLoadSystem
 
                 var saveFile = new SaveFile(serializedData);
                 var serializedSaveFile = JsonConvert.SerializeObject(saveFile);
-                Debug.Log($"SerializedSaveFile {serializedSaveFile}");
+                //Debug.Log($"SerializedSaveFile {serializedSaveFile}");
                 //todo: make async
                 File.WriteAllText(SaveFilePath, serializedSaveFile);
             }
@@ -76,7 +76,7 @@ namespace SaveLoadSystem
                     return null;
                 }
 
-                Debug.Log($"Get Load to {SaveFilePath}");
+                //Debug.Log($"Get Load to {SaveFilePath}");
                 return JsonConvert.DeserializeObject<SaveFile>(serializedFile).Data.ToArray();
             }
             catch (Exception e)

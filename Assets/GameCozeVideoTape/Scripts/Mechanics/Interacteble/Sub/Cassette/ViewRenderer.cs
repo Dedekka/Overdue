@@ -1,8 +1,6 @@
-using UnityEditor.TerrainTools;
 using UnityEngine;
-using UnityEngine.UIElements;
 
-public class ViewRenderer 
+public class ViewRenderer
 {
     private Renderer _renderer;
     private MaterialPropertyBlock _propertyBlock;
@@ -12,7 +10,7 @@ public class ViewRenderer
     public void Initialization(Material material, GameObject gameObject, int MaterialIndex)
     {
         TryGetRenderer(gameObject);
-        
+
         _renderer.material = material;
         _propertyBlock = new MaterialPropertyBlock();
 
@@ -26,7 +24,7 @@ public class ViewRenderer
         _renderer.SetPropertyBlock(_propertyBlock);
     }
 
-    public void ChangeCover(CassetteObject cassette,Texture texture)
+    public void ChangeCover(CassetteObject cassette, Texture texture)
     {
         TryGetRenderer(cassette.gameObject);
 

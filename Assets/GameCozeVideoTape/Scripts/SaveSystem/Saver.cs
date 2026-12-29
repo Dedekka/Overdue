@@ -50,7 +50,7 @@ namespace SaveLoadSystem
 
         public async UniTask Save()
         {
-            Debug.Log("Saver _ Save");
+            //Debug.Log("Saver _ Save");
             OnSave?.Invoke();
             _historyHolder.Save();
             _cassetteHolder.Save();
@@ -71,7 +71,7 @@ namespace SaveLoadSystem
 
         public void Load()
         {
-            Debug.Log("Saver _ Load");
+            //Debug.Log("Saver _ Load");
             if (!CheckLoadSaveFile())
             {
                 Debug.LogError("NOT Found SaveFile");

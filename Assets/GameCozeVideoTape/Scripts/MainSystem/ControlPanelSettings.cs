@@ -42,7 +42,7 @@ public class ControlPanelSettings : IDisposable, IInitializable, ISelected
 
     public void ActivePanel(int idPanel)
     {
-        Debug.Log($"ActivePanel, idPanel:{idPanel}");
+        //Debug.Log($"ActivePanel, idPanel:{idPanel}");
         if (CheckActivePanel(idPanel)) { return; }
         for (int i = 0; i < _pageButtons.Count; i++)
         {

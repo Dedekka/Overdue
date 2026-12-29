@@ -34,6 +34,6 @@ public class SaveAudioItem : ISaveLoadObject
         }
         var items = ((JArray)loadData.Data[0]).ToObject<List<int>>();
         IdUpAudioItem.AddRange(items);
-        Debug.Log($"RestoreValues, IdUpAudioItem.Count :{IdUpAudioItem.Count}");
+        //Debug.Log($"RestoreValues, IdUpAudioItem.Count :{IdUpAudioItem.Count}");
     }
 }

@@ -28,7 +28,7 @@ public class ControlComplited
 
         _historyHolder.AddComplitedEvents(_currentComplitedEvents);
         _complitedEvents = _factoryComplited.GetComplitedEvents();
-        Debug.Log("ControlComplited, Initialization");
+        //Debug.Log("ControlComplited, Initialization");
         ChangeComplitedEvents();
         SubHistorySystem();
     }
@@ -44,7 +44,7 @@ public class ControlComplited
     {
         _currentComplitedEvents++;
         _currentComplitedEvent = _complitedEvents.Find((x) => x.Id == _currentComplitedEvents);
-        Debug.Log("ControlComplited, ChangeComplitedEvents");
+        //Debug.Log("ControlComplited, ChangeComplitedEvents");
         //if (_currentComplitedEvent == null)
         //{
         //    UnSubHistorySystem();
@@ -55,7 +55,7 @@ public class ControlComplited
     {
         _currentComplitedEvents = _historyHolder.LoadedComplitedEvents;
         _currentComplitedEvent = _complitedEvents.Find((x) => x.Id == _currentComplitedEvents);
-        Debug.Log("ControlComplited, OnUpdateItems");
+        //Debug.Log("ControlComplited, OnUpdateItems");
     }
 
     private void OnSave()

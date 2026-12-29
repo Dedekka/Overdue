@@ -1,13 +1,11 @@
 using System;
 using System.Collections.Generic;
-using UnityEditor.Sprites;
-using UnityEngine;
 
 public class AtlasCoverParser : IGoogleParser
 {
     private readonly MainGoogleSettings _mainGoogleSettings;
     private CoverAtlasSettings _currentGenreSettings;
-    
+
     public AtlasCoverParser(MainGoogleSettings mainGoogleSettings)
     {
         _mainGoogleSettings = mainGoogleSettings;
