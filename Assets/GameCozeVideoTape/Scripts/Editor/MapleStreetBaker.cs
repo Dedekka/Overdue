@@ -247,6 +247,7 @@ public static class MapleStreetBaker
             links.Add(Key(r.transform,root.transform), new Link { index = id, uv = r.lightmapScaleOffset });
         }
         Require(links.Count>0,"No baked surfaces.");
+        MapleStreetUV.Capture(root);
         var atlases = maps.Select(m=>new MapleStreetLightmaps.Atlas {color=m.lightmapColor,direction=m.lightmapDir,mask=m.shadowMask}).ToArray();
         if (scene.isDirty) Require(EditorSceneManager.SaveScene(scene),"Street copy save failed.");
         scene = EditorSceneManager.OpenScene(Game, OpenSceneMode.Single);
