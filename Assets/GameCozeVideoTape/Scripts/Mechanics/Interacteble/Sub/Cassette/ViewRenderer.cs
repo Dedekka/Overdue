@@ -11,7 +11,7 @@ public class ViewRenderer
     {
         TryGetRenderer(gameObject);
 
-        _renderer.material = material;
+        //_renderer.material = material;
         _propertyBlock = new MaterialPropertyBlock();
 
         // Получаем текущий блок свойств
